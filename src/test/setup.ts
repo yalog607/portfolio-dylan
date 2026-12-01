@@ -32,3 +32,9 @@ if (typeof window !== 'undefined' && !window.ResizeObserver) {
     disconnect() {}
   };
 }
+
+// Stub scrollTo and canvas getContext in jsdom to keep test output pristine
+if (typeof window !== 'undefined') {
+  window.scrollTo = vi.fn();
+  HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue(null);
+}
