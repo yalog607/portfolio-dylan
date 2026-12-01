@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  ::selection {
+    background-color: var(--accent-cobalt);
+    color: #FDFBF7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+/* Typography helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+/* Editorial clip-mask containers for GSAP reveals */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Editorial container respecting the left Signal Conduit rail */
+.editorial-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-left: calc(var(--rail-offset-mobile) + 0.75rem);
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .editorial-shell {
+    padding-left: calc(var(--rail-offset-mobile) + 2rem);
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-shell {
+    padding-left: calc(var(--rail-offset-desktop) + 2.5rem);
+    padding-right: 3.5rem;
+  }
+}
+
+/* Subtle architectural paper grain overlay */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(18, 20, 26, 0.55) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Architectural hairline utility */
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-box {
+  border: 1px solid var(--border-hairline);
+}
+
+/* Diagram signal animations */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 2.4s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+/* Lenis smooth scroll styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot,
+  .animate-dash-flow,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+:root {
+  /* Editorial Light / Architectural Ivory Palette */
+  --bg-paper: #F6F3EC;
+  --bg-surface: #FDFBF7;
+  --bg-muted: #EDE8DE;
+  --bg-glass: rgba(246, 243, 236, 0.86);
+
+  --border-hairline: #D8D1C4;
+  --border-strong: #BFB6A6;
+
+  --ink-primary: #12141A;
+  --ink-secondary: #4A4E59;
+  --ink-muted: #7A7E8A;
+  --ink-ghost: #C4BDB0;
+
+  --accent-cobalt: #2554FF;
+  --accent-cobalt-deep: #1A3FD1;
+  --accent-cobalt-soft: rgba(37, 84, 255, 0.10);
+  --accent-vermilion: #D94E28;
+  --accent-vermilion-soft: rgba(217, 78, 40, 0.11);
+  --accent-emerald: #137A55;
+  --accent-emerald-soft: rgba(19, 122, 85, 0.11);
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3rem, 7.6vw, 6.75rem);
+  --text-section: clamp(2.1rem, 4.4vw, 3.85rem);
+  --text-subhead: clamp(1.35rem, 2.3vw, 2rem);
+  --text-body-lg: clamp(1.0625rem, 1.4vw, 1.25rem);
+
+  /* Layout & Rail Geometry */
+  --container-max: 1200px;
+  --rail-offset-desktop: 4.5rem;
+  --rail-offset-mobile: 2.25rem;
+
+  /* Shadows (subtle paper elevation) */
+  --shadow-card: 0 1px 2px rgba(18, 20, 26, 0.04), 0 18px 40px -24px rgba(18, 20, 26, 0.14);
+  --shadow-drawer: -18px 0 48px -16px rgba(18, 20, 26, 0.16);
+}
