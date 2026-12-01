@@ -1,0 +1,622 @@
+export type Language = 'en' | 'vi';
+
+export interface LocalizedText {
+  en: string;
+  vi: string;
+}
+
+export interface SectionWaypoint {
+  id: string;
+  index: string;
+  label: LocalizedText;
+}
+
+export interface PillarItem {
+  code: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  metric: LocalizedText;
+}
+
+export interface ExperienceItem {
+  id: string;
+  organization: string;
+  period: LocalizedText;
+  location: LocalizedText;
+  role: LocalizedText;
+  summary: LocalizedText;
+  highlights: LocalizedText[];
+  tags: string[];
+}
+
+export type ProjectDiagramId = 'hallucination' | 'multi-agent' | 'itoj';
+
+export interface ProjectLink {
+  label: LocalizedText;
+  href: string;
+  kind: 'paper' | 'github' | 'live';
+}
+
+export interface ProjectItem {
+  id: string;
+  number: string;
+  diagram: ProjectDiagramId;
+  category: LocalizedText;
+  year: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  summary: LocalizedText;
+  problem: LocalizedText;
+  architecture: LocalizedText;
+  highlights: LocalizedText[];
+  metrics: Array<{ label: LocalizedText; value: string }>;
+  stack: string[];
+  links: ProjectLink[];
+}
+
+export interface SkillCategory {
+  id: string;
+  index: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  items: string[];
+}
+
+export interface PortfolioData {
+  sections: SectionWaypoint[];
+  nav: {
+    resume: LocalizedText;
+    menu: LocalizedText;
+    close: LocalizedText;
+    switchLangAria: LocalizedText;
+  };
+  profile: {
+    name: string;
+    monogram: string;
+    rolePrimary: LocalizedText;
+    roleSecondary: LocalizedText;
+    availability: LocalizedText;
+    location: LocalizedText;
+    heroTagline: LocalizedText;
+    primaryCta: LocalizedText;
+    secondaryCta: LocalizedText;
+    scrollCue: LocalizedText;
+    telemetryLabel: LocalizedText;
+    telemetryDomains: LocalizedText;
+    // TODO: Update with Dylan's real email, CV PDF path, and social profile URLs
+    email: string;
+    resumeUrl: string;
+    socials: {
+      github: string;
+      linkedin: string;
+      scholar: string;
+    };
+  };
+  about: {
+    eyebrow: LocalizedText;
+    heading: LocalizedText;
+    // TODO: Replace `bio` below with Dylan Nguyen's personal bio when ready
+    bio: LocalizedText;
+    bioNote: LocalizedText;
+    pillars: PillarItem[];
+  };
+  experienceSection: {
+    eyebrow: LocalizedText;
+    heading: LocalizedText;
+    intro: LocalizedText;
+  };
+  experience: ExperienceItem[];
+  marqueeKeywords: string[];
+  projectsSection: {
+    eyebrow: LocalizedText;
+    heading: LocalizedText;
+    intro: LocalizedText;
+    inspectCta: LocalizedText;
+    drawerLabels: {
+      problem: LocalizedText;
+      architecture: LocalizedText;
+      highlights: LocalizedText;
+      stack: LocalizedText;
+      links: LocalizedText;
+      close: LocalizedText;
+    };
+  };
+  projects: ProjectItem[];
+  skills: {
+    eyebrow: LocalizedText;
+    heading: LocalizedText;
+    intro: LocalizedText;
+    categories: SkillCategory[];
+  };
+  contact: {
+    eyebrow: LocalizedText;
+    heading: LocalizedText;
+    subheading: LocalizedText;
+    copyEmail: LocalizedText;
+    copied: LocalizedText;
+    downloadCv: LocalizedText;
+    backToTop: LocalizedText;
+    colophon: LocalizedText;
+  };
+}
+
+/**
+ * ============================================================================
+ * SINGLE SOURCE OF TRUTH FOR DYLAN NGUYEN'S BILINGUAL PORTFOLIO
+ * Edit this file to update your personal bio, dates, email, CV link, or works.
+ * Default site language: English ('en') with instant toggle to Vietnamese ('vi').
+ * ============================================================================
+ */
+export const PORTFOLIO_DATA: PortfolioData = {
+  sections: [
+    { id: 'hero', index: '01', label: { en: 'Index', vi: 'Mở đầu' } },
+    { id: 'about', index: '02', label: { en: 'Thesis', vi: 'Giới thiệu' } },
+    { id: 'experience', index: '03', label: { en: 'Leadership', vi: 'Kinh nghiệm' } },
+    { id: 'projects', index: '04', label: { en: 'Selected Works', vi: 'Dự án & Nghiên cứu' } },
+    { id: 'skills', index: '05', label: { en: 'Architecture', vi: 'Kỹ năng' } },
+    { id: 'contact', index: '06', label: { en: 'Contact', vi: 'Liên hệ' } },
+  ],
+
+  nav: {
+    resume: { en: 'Resume', vi: 'Hồ sơ CV' },
+    menu: { en: 'Open navigation menu', vi: 'Mở menu điều hướng' },
+    close: { en: 'Close', vi: 'Đóng' },
+    switchLangAria: {
+      en: 'Switch language to Vietnamese',
+      vi: 'Chuyển ngôn ngữ sang Tiếng Anh',
+    },
+  },
+
+  profile: {
+    name: 'Dylan Nguyen',
+    monogram: 'DN.',
+    rolePrimary: {
+      en: 'Fullstack Software Engineer',
+      vi: 'Kỹ sư Phần mềm Fullstack',
+    },
+    roleSecondary: {
+      en: 'AI Researcher & Builder',
+      vi: 'Nghiên cứu & Phát triển AI',
+    },
+    availability: {
+      en: 'Open to Fullstack & AI Engineering Roles',
+      vi: 'Sẵn sàng cho vị trí Fullstack & AI Engineer',
+    },
+    location: {
+      en: 'Ho Chi Minh City, Vietnam · Open to Remote / Relocation',
+      vi: 'TP. Hồ Chí Minh, Việt Nam · Sẵn sàng làm việc linh hoạt',
+    },
+    heroTagline: {
+      en: 'Engineering resilient fullstack web systems and explainable AI — turning rigorous research into tactile, production-grade software.',
+      vi: 'Xây dựng hệ thống web fullstack bền vững và AI có khả năng giải thích — đưa nghiên cứu bài bản vào những sản phẩm phần mềm chuẩn mực.',
+    },
+    primaryCta: {
+      en: 'Explore Selected Work',
+      vi: 'Khám phá Dự án & Nghiên cứu',
+    },
+    secondaryCta: {
+      en: 'Get in Touch',
+      vi: 'Liên hệ ứng tuyển',
+    },
+    scrollCue: {
+      en: 'Scroll to trace the blueprint',
+      vi: 'Cuộn xuống để theo dõi mạch dẫn',
+    },
+    telemetryLabel: {
+      en: 'FOCUS DOMAINS',
+      vi: 'TRỌNG TÂM CHUYÊN MÔN',
+    },
+    telemetryDomains: {
+      en: 'Fullstack Web · LLM Reliability · Multi-Agent Systems',
+      vi: 'Web Fullstack · Độ tin cậy LLM · Hệ thống Multi-Agent',
+    },
+    // TODO: Replace with your real contact email, CV link, and social profiles
+    email: 'dylan.nguyen@example.com',
+    resumeUrl: '#contact',
+    socials: {
+      github: 'https://github.com',
+      linkedin: 'https://linkedin.com',
+      scholar: 'https://scholar.google.com',
+    },
+  },
+
+  about: {
+    eyebrow: {
+      en: '02 / ENGINEERING THESIS',
+      vi: '02 / GIỚI THIỆU & TƯ DUY KỸ THUẬT',
+    },
+    heading: {
+      en: 'Where systems engineering meets verifiable intelligence.',
+      vi: 'Giao điểm giữa kỹ thuật hệ thống và trí tuệ nhân tạo minh bạch.',
+    },
+    // TODO: Replace with Dylan Nguyen's personal bio whenever ready
+    bio: {
+      en: 'I am Dylan Nguyen, a Fullstack Software Engineer and AI researcher focused on building software that feels effortless on the surface and uncompromising underneath. From leading engineering teams at Kmin Academy to researching fine-grained Vietnamese LLM hallucination verification and orchestrating multi-agent web platforms, I bridge scientific rigor with expressive, production-ready web craftsmanship.',
+      vi: 'Tôi là Dylan Nguyen, Kỹ sư Phần mềm Fullstack đang nghiên cứu và phát triển các hệ thống AI ứng dụng. Từ vai trò Tech Lead và Team Leader tại Kmin Academy đến nghiên cứu phát hiện ảo giác LLM tiếng Việt và xây dựng các nền tảng web đa tác tử, tôi luôn kết nối tư duy khoa học chặt chẽ với trải nghiệm web mượt mà, chuẩn sản phẩm.',
+    },
+    bioNote: {
+      en: 'Short bio template ready — editable in one line inside src/data/portfolio.ts',
+      vi: 'Đoạn giới thiệu mẫu sẵn sàng — có thể thay nhanh tại một vị trí duy nhất trong src/data/portfolio.ts',
+    },
+    pillars: [
+      {
+        code: 'P—01',
+        title: {
+          en: 'Fullstack Web Craft',
+          vi: 'Kỹ thuật Fullstack Toàn diện',
+        },
+        description: {
+          en: 'End-to-end architecture spanning fluid, accessible front-end interfaces, resilient backend APIs, and sandboxed execution pipelines.',
+          vi: 'Thiết kế hệ thống đầu-cuối từ giao diện tinh tế, giàu chuyển động đến backend ổn định và hạ tầng thực thi cô lập.',
+        },
+        metric: {
+          en: 'Interface → API → Infrastructure',
+          vi: 'Giao diện → API → Hạ tầng',
+        },
+      },
+      {
+        code: 'P—02',
+        title: {
+          en: 'Applied & Research AI',
+          vi: 'Nghiên cứu & Ứng dụng AI',
+        },
+        description: {
+          en: 'Investigating explainable LLM hallucination detection, claim-level verification, agentic orchestration, and AI-guided pedagogy.',
+          vi: 'Nghiên cứu kiểm chứng ảo giác LLM đa mức độ, điều phối hệ thống multi-agent và trợ lý AI cá nhân hóa quá trình học.',
+        },
+        metric: {
+          en: 'NLP · Claim Verification · Agents',
+          vi: 'NLP · Kiểm chứng Mệnh đề · Agents',
+        },
+      },
+      {
+        code: 'P—03',
+        title: {
+          en: 'Technical Leadership',
+          vi: 'Dẫn dắt Kỹ thuật & Đội ngũ',
+        },
+        description: {
+          en: 'Experienced as Tech Lead and Team Leader — setting architecture standards, mentoring engineers, and shipping high-impact products.',
+          vi: 'Kinh nghiệm ở vai trò Tech Lead và Team Leader — định chuẩn kiến trúc, kèm cặp thành viên và dẫn dắt sản phẩm về đích.',
+        },
+        metric: {
+          en: 'Kmin Academy · Tech & Team Lead',
+          vi: 'Kmin Academy · Tech & Team Lead',
+        },
+      },
+    ],
+  },
+
+  experienceSection: {
+    eyebrow: {
+      en: '03 / EXPERIENCE & LEADERSHIP',
+      vi: '03 / KINH NGHIỆM & VAI TRÒ DẪN DẮT',
+    },
+    heading: {
+      en: 'Leading teams and shipping dependable engineering foundations.',
+      vi: 'Dẫn dắt đội ngũ và xây dựng nền tảng kỹ thuật vững chắc.',
+    },
+    intro: {
+      en: 'Hands-on ownership across architecture, code quality, and team velocity — translating product vision into maintainable software.',
+      vi: 'Trực tiếp định hướng kiến trúc, đảm bảo chất lượng mã nguồn và đồng hành cùng đội ngũ đưa ý tưởng sản phẩm vào vận hành thực tế.',
+    },
+  },
+
+  experience: [
+    {
+      id: 'kmin-academy',
+      organization: 'Kmin Academy',
+      // TODO: Update exact tenure dates in src/data/portfolio.ts
+      period: {
+        en: 'Leadership Tenure · Editable Dates',
+        vi: 'Giai đoạn công tác · Có thể cập nhật thời gian',
+      },
+      location: {
+        en: 'Ho Chi Minh City, Vietnam',
+        vi: 'TP. Hồ Chí Minh, Việt Nam',
+      },
+      role: {
+        en: 'Tech Lead & Team Leader',
+        vi: 'Tech Lead & Team Leader',
+      },
+      summary: {
+        en: 'Led fullstack engineering execution and cross-functional team coordination at Kmin Academy, unifying technical architecture decisions with hands-on mentorship and delivery accountability.',
+        vi: 'Dẫn dắt kỹ thuật fullstack và điều phối nhóm phát triển tại Kmin Academy, kết hợp giữa ra quyết định kiến trúc hệ thống, review mã nguồn và đào tạo nâng cao năng lực đội ngũ.',
+      },
+      highlights: [
+        {
+          en: 'Architected fullstack system foundations, API contracts, and modular front-end patterns to accelerate feature delivery while keeping codebases maintainable.',
+          vi: 'Thiết kế kiến trúc nền tảng fullstack, chuẩn hóa hợp đồng API và cấu trúc front-end theo module giúp tăng tốc phát triển mà vẫn dễ bảo trì.',
+        },
+        {
+          en: 'Directed sprint planning, technical reviews, and task decomposition as Team Leader — unblocking teammates and aligning engineering milestones with organizational goals.',
+          vi: 'Điều phối kế hoạch sprint, đánh giá kỹ thuật và phân rã công việc ở vai trò Team Leader — tháo gỡ điểm nghẽn và bám sát mục tiêu sản phẩm.',
+        },
+        {
+          en: 'Mentored developers in clean software design, algorithmic problem solving, and modern web engineering practices.',
+          vi: 'Kèm cặp và hướng dẫn lập trình viên về tư duy thiết kế phần mềm sạch, giải quyết bài toán thuật toán và chuẩn mực làm web hiện đại.',
+        },
+      ],
+      tags: ['System Architecture', 'Team Leadership', 'Fullstack Engineering', 'Code Review', 'Mentorship'],
+    },
+  ],
+
+  marqueeKeywords: [
+    'FULLSTACK ARCHITECTURE',
+    'VIETNAMESE LLM HALLUCINATION DETECTION',
+    'MULTI-AGENT WORKFLOWS',
+    'ITOJ ONLINE JUDGE',
+    'TECHNICAL LEADERSHIP',
+    'EXPLAINABLE AI',
+    'INTERACTIVE WEB CRAFT',
+  ],
+
+  projectsSection: {
+    eyebrow: {
+      en: '04 / SELECTED WORKS & AI RESEARCH',
+      vi: '04 / DỰ ÁN TIÊU BIỂU & NGHIÊN CỨU AI',
+    },
+    heading: {
+      en: 'Research rigor paired with end-to-end product execution.',
+      vi: 'Chiều sâu nghiên cứu AI song hành cùng năng lực triển khai sản phẩm đầu-cuối.',
+    },
+    intro: {
+      en: 'Three flagship works spanning explainable NLP research, autonomous multi-agent web orchestration, and AI-guided competitive programming education. Select any plate to inspect the full architecture.',
+      vi: 'Ba dấu ấn tiêu biểu trải dài từ nghiên cứu NLP minh bạch, nền tảng web đa tác tử tự động đến hệ thống chấm bài lập trình tích hợp AI hướng dẫn học. Bấm vào từng dự án để xem chi tiết kiến trúc.',
+    },
+    inspectCta: {
+      en: 'Inspect Case Study',
+      vi: 'Xem chi tiết kiến trúc',
+    },
+    drawerLabels: {
+      problem: { en: 'Context & Challenge', vi: 'Bài toán & Thách thức' },
+      architecture: { en: 'Architecture & Methodology', vi: 'Kiến trúc & Phương pháp' },
+      highlights: { en: 'Key Contributions', vi: 'Đóng góp nổi bật' },
+      stack: { en: 'Technologies & Methods', vi: 'Công nghệ & Phương pháp' },
+      links: { en: 'Artifacts & References', vi: 'Tài liệu & Liên kết' },
+      close: { en: 'Close case study', vi: 'Đóng chi tiết dự án' },
+    },
+  },
+
+  projects: [
+    {
+      id: 'vietnamese-hallucination-detection',
+      number: '01',
+      diagram: 'hallucination',
+      category: {
+        en: 'AI / NLP Research Paper',
+        vi: 'Bài báo Nghiên cứu AI / NLP',
+      },
+      year: '2025—2026',
+      title: {
+        en: 'Fine-grained Claim Verification for Explainable Vietnamese Hallucination Detection',
+        vi: 'Phát hiện và giải thích ảo giác trong câu trả lời của mô hình ngôn ngữ lớn tiếng Việt bằng kiểm chứng mệnh đề đa mức độ',
+      },
+      subtitle: {
+        en: 'Multi-level claim decomposition & evidence-grounded explainability for Vietnamese LLMs',
+        vi: 'Phân rã mệnh đề nguyên tử & kiểm chứng bằng chứng đa tầng cho LLM tiếng Việt',
+      },
+      summary: {
+        en: 'A research framework that detects and explains hallucinations in Vietnamese LLM outputs by breaking long responses into verifiable atomic claims, checking them across multiple granularity levels, and surfacing human-readable evidence rationales.',
+        vi: 'Nghiên cứu phát hiện và giải thích ảo giác trong câu trả lời LLM tiếng Việt bằng cách phân rã văn bản thành các mệnh đề độc lập, đối chiếu bằng chứng ở nhiều mức độ chi tiết và đưa ra lập luận giải thích minh bạch.',
+      },
+      problem: {
+        en: 'Large Language Models frequently produce plausible yet factually unsupported statements in Vietnamese. Coarse passage-level binary detectors fail to tell users which specific sentence or claim is fabricated and why.',
+        vi: 'Các mô hình ngôn ngữ lớn thường tạo ra câu trả lời tiếng Việt nghe rất trôi chảy nhưng sai lệch sự thật. Các bộ phát hiện nhị phân ở mức toàn đoạn văn không chỉ ra được chính xác mệnh đề nào bị ảo giác và lý do sai lệch.',
+      },
+      architecture: {
+        en: 'The pipeline decomposes generated Vietnamese answers into atomic claims, performs multi-level alignment against grounding context/evidence (token, span, and claim levels), classifies each claim (Supported / Contradicted / Unverifiable), and synthesizes structured explanations linked back to source evidence.',
+        vi: 'Hệ thống phân tách câu trả lời tiếng Việt thành các mệnh đề nguyên tử, thực hiện đối chiếu đa mức độ với ngữ cảnh/bằng chứng nguồn (mức từ, cụm nội dung và mệnh đề), phân loại trạng thái (Được hỗ trợ / Mâu thuẫn / Không thể kiểm chứng) và tổng hợp giải thích gắn trực tiếp với bằng chứng.',
+      },
+      highlights: [
+        {
+          en: 'Designed fine-grained multi-level claim verification tailored to Vietnamese linguistic nuance and factual grounding.',
+          vi: 'Thiết kế cơ chế kiểm chứng mệnh đề đa mức độ phù hợp đặc thù ngôn ngữ và ngữ nghĩa tiếng Việt.',
+        },
+        {
+          en: 'Produces interpretable, span-level hallucination diagnostics rather than opaque black-box confidence scores.',
+          vi: 'Tạo ra kết quả chẩn đoán ảo giác kèm dẫn chứng cụ thể thay vì chỉ trả về điểm số hộp đen khó hiểu.',
+        },
+        {
+          en: 'Bridges NLP evaluation methodology with practical reliability guardrails for production Vietnamese LLM apps.',
+          vi: 'Kết nối phương pháp đánh giá NLP học thuật với lớp bảo vệ độ tin cậy ứng dụng trực tiếp vào sản phẩm LLM tiếng Việt.',
+        },
+      ],
+      metrics: [
+        { label: { en: 'Granularity', vi: 'Mức độ kiểm chứng' }, value: 'Multi-level' },
+        { label: { en: 'Target Language', vi: 'Ngôn ngữ mục tiêu' }, value: 'Vietnamese' },
+        { label: { en: 'Output', vi: 'Đầu ra' }, value: 'Explainable' },
+      ],
+      stack: ['NLP / LLM', 'Claim Verification', 'Vietnamese Language', 'PyTorch', 'Transformers', 'Explainable AI'],
+      links: [
+        { label: { en: 'Paper / Preprint (Update URL)', vi: 'Bài báo / Preprint (Cập nhật link)' }, href: '#contact', kind: 'paper' },
+      ],
+    },
+    {
+      id: 'multi-agent-workspace',
+      number: '02',
+      diagram: 'multi-agent',
+      category: {
+        en: 'Agentic AI · Fullstack Platform',
+        vi: 'AI Đa tác tử · Nền tảng Fullstack',
+      },
+      year: '2025—2026',
+      title: {
+        en: 'Multi-Agent End-to-End Workspace Platform',
+        vi: 'Website Multi-Agent hỗ trợ làm việc End-to-End',
+      },
+      subtitle: {
+        en: 'Collaborative web environment orchestrating specialized AI agents from planning to final delivery',
+        vi: 'Nền tảng web điều phối nhiều tác tử AI chuyên biệt xuyên suốt từ lập kế hoạch đến hoàn thiện đầu ra',
+      },
+      summary: {
+        en: 'A fullstack web application that coordinates specialized AI agents across the complete work lifecycle — planning tasks, researching context, generating artifacts, and reviewing quality with live streaming visibility and human-in-the-loop control.',
+        vi: 'Ứng dụng web fullstack điều phối đội ngũ tác tử AI chuyên biệt theo quy trình làm việc đầu-cuối — từ phân tích yêu cầu, lập kế hoạch, thực thi tạo kết quả đến tự kiểm duyệt chất lượng với tiến độ trực quan theo thời gian thực.',
+      },
+      problem: {
+        en: 'Single-prompt chat interfaces break down on complex, multi-step professional workflows that require structured decomposition, tool execution, state persistence, and transparent progress tracking.',
+        vi: 'Giao diện chat đơn luồng truyền thống dễ mất ngữ cảnh và thiếu kiểm soát khi xử lý các đầu việc phức tạp nhiều bước đòi hỏi phân rã nhiệm vụ, sử dụng công cụ và theo dõi trạng thái liên tục.',
+      },
+      architecture: {
+        en: 'Built as a stateful fullstack orchestration workspace: a Planner agent converts user objectives into a directed task graph dispatched to specialized worker agents (Research, Execution, Verification), streaming structured events over real-time channels to a responsive editorial UI where users can inspect, pause, or steer every step.',
+        vi: 'Xây dựng theo kiến trúc điều phối có trạng thái: tác tử Lập kế hoạch chuyển mục tiêu người dùng thành đồ thị nhiệm vụ phân phối cho các tác tử chuyên trách (Nghiên cứu, Thực thi, Kiểm chứng), truyền sự kiện thời gian thực lên giao diện web để người dùng quan sát và can thiệp ở mọi bước.',
+      },
+      highlights: [
+        {
+          en: 'End-to-end multi-agent pipeline connecting task decomposition, tool usage, inter-agent handoffs, and quality verification.',
+          vi: 'Quy trình multi-agent đầu-cuối nối liền phân rã công việc, gọi công cụ, chuyển giao giữa các agent và kiểm duyệt đầu ra.',
+        },
+        {
+          en: 'Real-time streaming workflow interface visualizing agent states, intermediate artifacts, and human-in-the-loop checkpoints.',
+          vi: 'Giao diện theo dõi trực tiếp theo thời gian thực hiển thị trạng thái từng agent, sản phẩm trung gian và điểm duyệt của người dùng.',
+        },
+        {
+          en: 'Modular fullstack backend supporting persistent sessions, extensible agent roles, and resilient error recovery.',
+          vi: 'Backend fullstack theo module hỗ trợ lưu trữ phiên làm việc, dễ dàng mở rộng vai trò agent mới và phục hồi lỗi ổn định.',
+        },
+      ],
+      metrics: [
+        { label: { en: 'Workflow', vi: 'Quy trình' }, value: 'End-to-End' },
+        { label: { en: 'Coordination', vi: 'Điều phối' }, value: 'Multi-Agent' },
+        { label: { en: 'UX Mode', vi: 'Trải nghiệm' }, value: 'Real-time' },
+      ],
+      stack: ['TypeScript', 'React', 'Node.js / Python', 'Multi-Agent Systems', 'LLM Orchestration', 'Streaming APIs'],
+      links: [
+        { label: { en: 'Source / Demo (Update URL)', vi: 'Mã nguồn / Demo (Cập nhật link)' }, href: '#contact', kind: 'github' },
+      ],
+    },
+    {
+      id: 'itoj-online-judge',
+      number: '03',
+      diagram: 'itoj',
+      category: {
+        en: 'Systems · EdTech AI Platform',
+        vi: 'Hệ thống · Nền tảng Học tập AI',
+      },
+      year: '2024—2025',
+      title: {
+        en: 'ITOJ — AI-Guided Online Judge',
+        vi: 'ITOJ — Hệ thống Online Judge tích hợp AI hướng dẫn học',
+      },
+      subtitle: {
+        en: 'Automated algorithmic code evaluation paired with Socratic AI tutoring',
+        vi: 'Chấm bài lập trình tự động kết hợp gia sư AI dẫn dắt tư duy thuật toán',
+      },
+      summary: {
+        en: 'An interactive fullstack online judge platform that compiles and evaluates programming submissions against structured test suites while integrating an AI learning mentor that diagnoses logic bugs and guides learners without spoiling full solutions.',
+        vi: 'Nền tảng online judge fullstack tự động biên dịch và chấm mã nguồn qua bộ test tiêu chuẩn, đồng thời tích hợp trợ lý AI phân tích lỗi tư duy và gợi ý từng bước giúp người học tự hoàn thiện lời giải.',
+      },
+      problem: {
+        en: 'Traditional online judges only return terse verdicts like "Wrong Answer" or "Time Limit Exceeded", leaving beginners stuck without actionable pedagogical feedback — while naive chatbots simply hand over copy-paste answers.',
+        vi: 'Các hệ thống chấm bài truyền thống chỉ trả về kết quả khô khan như "Wrong Answer" hay "Time Limit Exceeded" khiến người học bế tắc; ngược lại, chatbot thông thường lại dễ đưa thẳng đáp án làm mất đi giá trị rèn luyện tư duy.',
+      },
+      architecture: {
+        en: 'Combines a responsive web code editor, problem bank, and isolated submission judging pipeline with a context-aware AI tutor service. Using the problem statement, learner code, and verdict telemetry (WA/TLE/RE), the AI generates progressive Socratic hints and complexity explanations.',
+        vi: 'Kết hợp trình soạn thảo mã nguồn trên web, kho bài tập và luồng chấm bài cô lập với dịch vụ gia sư AI hiểu ngữ cảnh. Dựa trên đề bài, code của học viên và kết quả chấm (WA/TLE/RE), AI đưa ra gợi ý dẫn dắt từng bước và phân tích độ phức tạp.',
+      },
+      highlights: [
+        {
+          en: 'Fullstack judge workflow handling problem browsing, code submission, automated test verdicts, and submission history.',
+          vi: 'Quy trình online judge hoàn chỉnh từ duyệt đề bài, nộp code, chấm test tự động đến lưu trữ lịch sử bài làm.',
+        },
+        {
+          en: 'Context-aware AI tutor calibrated to diagnose algorithmic edge cases and give progressive learning hints instead of raw spoilers.',
+          vi: 'Trợ lý AI nhận diện trường hợp biên thuật toán và gợi mở từng bước theo phương pháp sư phạm thay vì giải hộ.',
+        },
+        {
+          en: 'Clean, distraction-free coding & feedback interface optimized across desktop and tablet study workflows.',
+          vi: 'Giao diện viết code và nhận phản hồi tập trung, tối ưu trải nghiệm học tập trên máy tính và máy tính bảng.',
+        },
+      ],
+      metrics: [
+        { label: { en: 'Platform', vi: 'Nền tảng' }, value: 'ITOJ' },
+        { label: { en: 'Execution', vi: 'Chấm bài' }, value: 'Auto Judge' },
+        { label: { en: 'AI Role', vi: 'Vai trò AI' }, value: 'Socratic Tutor' },
+      ],
+      stack: ['Fullstack Web', 'Online Judge', 'Sandboxed Execution', 'AI Tutoring', 'Algorithms', 'REST / WebSockets'],
+      links: [
+        { label: { en: 'Platform Overview (Update URL)', vi: 'Tổng quan dự án (Cập nhật link)' }, href: '#contact', kind: 'live' },
+      ],
+    },
+  ],
+
+  skills: {
+    eyebrow: {
+      en: '05 / TECHNICAL ARCHITECTURE',
+      vi: '05 / KIẾN TRÚC KỸ NĂNG & CÔNG NGHỆ',
+    },
+    heading: {
+      en: 'A full-spectrum toolkit from kinetic interfaces to AI pipelines.',
+      vi: 'Bộ công cụ toàn diện từ giao diện giàu chuyển động đến hệ thống AI.',
+    },
+    intro: {
+      en: 'Organized by engineering layer — combining precision front-end craft, scalable backend architecture, and practical AI/LLM research.',
+      vi: 'Phân tầng theo kiến trúc kỹ thuật — kết hợp độ tinh xảo ở giao diện, nền tảng backend mở rộng tốt và nghiên cứu AI/LLM thực chiến.',
+    },
+    categories: [
+      {
+        id: 'frontend',
+        index: 'A1',
+        title: { en: 'Frontend & Creative Web', vi: 'Frontend & Web Sáng tạo' },
+        subtitle: { en: 'Responsive UI, typography & 60fps motion', vi: 'Giao diện responsive, typography & chuyển động 60fps' },
+        items: ['TypeScript', 'React / Next.js', 'Tailwind CSS', 'GSAP & ScrollTrigger', 'HTML5 Canvas / SVG', 'Responsive Systems'],
+      },
+      {
+        id: 'backend',
+        index: 'A2',
+        title: { en: 'Backend & Systems', vi: 'Backend & Hệ thống' },
+        subtitle: { en: 'APIs, execution pipelines & data stores', vi: 'API, luồng xử lý & cơ sở dữ liệu' },
+        items: ['Node.js & Express', 'Python & FastAPI', 'PostgreSQL & MongoDB', 'Redis & Queues', 'Docker & Sandboxing', 'REST & Streaming'],
+      },
+      {
+        id: 'ai-research',
+        index: 'A3',
+        title: { en: 'AI / LLM & Research', vi: 'AI / LLM & Nghiên cứu' },
+        subtitle: { en: 'Verification, agents & NLP evaluation', vi: 'Kiểm chứng, đa tác tử & đánh giá NLP' },
+        items: ['PyTorch & Transformers', 'LLM Hallucination Detection', 'Claim Verification & RAG', 'Multi-Agent Orchestration', 'Prompt & Eval Engineering', 'Vietnamese NLP'],
+      },
+      {
+        id: 'leadership',
+        index: 'A4',
+        title: { en: 'Leadership & Delivery', vi: 'Dẫn dắt & Triển khai' },
+        subtitle: { en: 'Architecture ownership & team execution', vi: 'Làm chủ kiến trúc & điều phối nhóm' },
+        items: ['Tech Lead / Team Lead', 'System Design', 'Code Review & Mentoring', 'Git & CI/CD Workflows', 'Agile Sprint Delivery', 'Technical Documentation'],
+      },
+    ],
+  },
+
+  contact: {
+    eyebrow: {
+      en: '06 / RECRUITER & COLLABORATION TERMINAL',
+      vi: '06 / LIÊN HỆ & CƠ HỘI HỢP TÁC',
+    },
+    heading: {
+      en: 'Let’s build something remarkable together.',
+      vi: 'Cùng kiến tạo những sản phẩm đột phá.',
+    },
+    subheading: {
+      en: 'Currently exploring Fullstack Software Engineer and AI Engineer roles where strong product craftsmanship meets meaningful engineering challenges.',
+      vi: 'Hiện đang tìm kiếm cơ hội ở vị trí Fullstack Software Engineer và AI Engineer — nơi sự chỉn chu của sản phẩm song hành cùng các bài toán kỹ thuật giàu chiều sâu.',
+    },
+    copyEmail: {
+      en: 'Copy Email',
+      vi: 'Sao chép Email',
+    },
+    copied: {
+      en: 'Email Copied!',
+      vi: 'Đã sao chép Email!',
+    },
+    downloadCv: {
+      en: 'Request / Download CV',
+      vi: 'Tải / Yêu cầu CV',
+    },
+    backToTop: {
+      en: 'Back to 01 / Top',
+      vi: 'Về 01 / Đầu trang',
+    },
+    colophon: {
+      en: '© 2026 Dylan Nguyen · Crafted with Editorial Ivory typography, HTML5 Canvas & GSAP ScrollTrigger.',
+      vi: '© 2026 Dylan Nguyen · Thiết kế với phong cách Editorial Ivory, HTML5 Canvas & GSAP ScrollTrigger.',
+    },
+  },
+};
