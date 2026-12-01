@@ -142,10 +142,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   {/* Metrics Row */}
-                  <div className="grid grid-cols-3 gap-3 border-y border-[var(--border-hairline)] py-4">
+                  <div className="flex flex-wrap gap-x-6 gap-y-3 border-y border-[var(--border-hairline)] py-4 sm:grid sm:grid-cols-3 sm:gap-3">
                     {project.metrics.map((metric, idx) => (
-                      <div key={idx}>
-                        <div className="font-editorial text-lg font-semibold text-[var(--ink-primary)] sm:text-xl">
+                      <div key={idx} className="min-w-0">
+                        <div className="font-editorial text-base font-semibold text-[var(--ink-primary)] sm:text-xl">
                           {metric.value}
                         </div>
                         <div className="font-tech mt-0.5 text-[10px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">

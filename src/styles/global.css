@@ -10,12 +10,13 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-paper);
     color: var(--ink-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
     position: relative;
   }

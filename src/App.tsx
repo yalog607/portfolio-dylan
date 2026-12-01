@@ -28,11 +28,15 @@ function PortfolioShell() {
   const { activeSection, scrollProgress } = useActiveSection(sectionIds);
   const { scrollTo } = useSmoothScroll(Boolean(selectedProject) || mobileMenuOpen);
 
-  // Recalculate ScrollTrigger geometry when bilingual text lengths change
+  // Recalculate ScrollTrigger geometry when bilingual text lengths change or web fonts settle
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
+    const fontsReady = document.fonts?.ready;
+    if (fontsReady) {
+      fontsReady.then(() => ScrollTrigger.refresh());
+    }
     return () => cancelAnimationFrame(rafId);
   }, [lang]);
 

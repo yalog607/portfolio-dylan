@@ -8,7 +8,7 @@ export function useActiveSection(sectionIds: readonly string[]) {
     let rafId = 0;
 
     const update = () => {
-      const scrollY = window.scrollY;
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const nextProgress = Math.min(1, Math.max(0, scrollY / docHeight));
       setScrollProgress(nextProgress);

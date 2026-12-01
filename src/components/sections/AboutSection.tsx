@@ -140,7 +140,7 @@ export function AboutSection() {
             <article
               key={pillar.code}
               data-pillar-card
-              className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-cobalt)]/50 lg:p-7"
+              className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-cobalt)]/50 lg:p-7"
             >
               <div>
                 <div className="flex items-center justify-between">

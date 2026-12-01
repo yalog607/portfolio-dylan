@@ -11,35 +11,63 @@ export function SkillsSection() {
   const { lang, t } = useLanguage();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const ruleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = sectionRef.current;
-    if (!root || reducedMotion) return;
+    const gridEl = gridRef.current;
+    const ruleEl = ruleRef.current;
+    if (!root || !gridEl || reducedMotion) return;
+
+    const cols = Array.from(gridEl.querySelectorAll<HTMLElement>('[data-skill-column]'));
+    if (cols.length === 0) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-skills-rule]', {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        duration: 0.85,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      if (ruleEl) {
+        gsap.fromTo(
+          ruleEl,
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        );
+      }
 
-      gsap.from('[data-skill-column]', {
-        y: 34,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.11,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '[data-skills-grid]',
-          start: 'top 82%',
-          once: true,
-        },
+      const revealColumns = () => {
+        gsap.to(cols, {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          overwrite: 'auto',
+          clearProps: 'transform,opacity',
+        });
+      };
+
+      // If already in or above viewport (e.g. after language switch or fast jump), keep immediately visible
+      if (gridEl.getBoundingClientRect().top <= window.innerHeight * 0.95) {
+        gsap.set(cols, { y: 0, opacity: 1, clearProps: 'transform,opacity' });
+        return;
+      }
+
+      gsap.set(cols, { y: 30, opacity: 0 });
+
+      ScrollTrigger.create({
+        trigger: gridEl,
+        start: 'top 95%',
+        once: true,
+        onEnter: revealColumns,
+        onEnterBack: revealColumns,
       });
     }, root);
 
@@ -49,7 +77,7 @@ export function SkillsSection() {
   return (
     <section id="skills" ref={sectionRef} className="relative z-10 py-24 sm:py-28 lg:py-36">
       <div className="editorial-shell">
-        <div data-skills-rule className="mb-10 h-px w-full bg-[var(--border-hairline)]" />
+        <div ref={ruleRef} data-skills-rule className="mb-10 h-px w-full bg-[var(--border-hairline)]" />
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -71,6 +99,7 @@ export function SkillsSection() {
 
         {/* 4-Column Architectural Blueprint Matrix */}
         <div
+          ref={gridRef}
           data-skills-grid
           className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
         >
@@ -78,7 +107,7 @@ export function SkillsSection() {
             <div
               key={category.id}
               data-skill-column
-              className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-cobalt)]/50"
+              className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-cobalt)]/55"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
@@ -99,7 +128,7 @@ export function SkillsSection() {
                   {category.items.map((skill) => (
                     <li
                       key={skill}
-                      className="flex items-center gap-2.5 rounded-lg border border-transparent bg-[var(--bg-paper)]/85 px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition-all duration-200 hover:translate-x-1 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)]"
+                      className="flex items-center gap-2.5 rounded-lg border border-transparent bg-[var(--bg-paper)]/85 px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition-[transform,border-color,background-color] duration-200 hover:translate-x-1 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)]"
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cobalt)]/75" />
                       <span>{skill}</span>

@@ -52,14 +52,18 @@ describe('ProjectsSection, ProjectDrawer, SkillsSection, and ContactSection', ()
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
-  it('renders all 4 architectural skill columns in SkillsSection', () => {
+  it('renders all 4 architectural skill columns visibly in SkillsSection', () => {
     const { container } = render(
       <LanguageProvider>
         <SkillsSection />
       </LanguageProvider>
     );
 
-    expect(container.querySelectorAll('[data-skill-column]')).toHaveLength(4);
+    const columns = container.querySelectorAll<HTMLElement>('[data-skill-column]');
+    expect(columns).toHaveLength(4);
+    columns.forEach((col) => {
+      expect(col.style.opacity).not.toBe('0');
+    });
     expect(screen.getByText('Frontend & Creative Web')).toBeInTheDocument();
     expect(screen.getByText('AI / LLM & Research')).toBeInTheDocument();
   });
