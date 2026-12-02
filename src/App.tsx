@@ -5,7 +5,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { PORTFOLIO_DATA, type ProjectItem } from './data/portfolio';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useActiveSection } from './hooks/useActiveSection';
-import { AttentionFieldCanvas } from './components/background/AttentionFieldCanvas';
+import { WaveFieldBackground } from './components/background/WaveFieldBackground';
 import { SignalConduit } from './components/motion/SignalConduit';
 import { Navbar } from './components/sections/Navbar';
 import { HeroSection } from './components/sections/HeroSection';
@@ -25,7 +25,7 @@ function PortfolioShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const sectionIds = useMemo(() => PORTFOLIO_DATA.sections.map((s) => s.id), []);
-  const { activeSection, scrollProgress } = useActiveSection(sectionIds);
+  const { activeSection } = useActiveSection(sectionIds);
   const { scrollTo } = useSmoothScroll(Boolean(selectedProject) || mobileMenuOpen);
 
   // Recalculate ScrollTrigger geometry when bilingual text lengths change or web fonts settle
@@ -42,8 +42,8 @@ function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-paper)] text-[var(--ink-primary)]">
-      {/* Instant Living Architectural & AI Attention Canvas Background */}
-      <AttentionFieldCanvas />
+      {/* Zero-JS GPU-Composited Flowing Wave Background */}
+      <WaveFieldBackground />
 
       {/* Subtle Paper Grain Overlay */}
       <div className="paper-grain" aria-hidden="true" />
@@ -59,7 +59,6 @@ function PortfolioShell() {
       <SignalConduit
         sections={PORTFOLIO_DATA.sections}
         activeSection={activeSection}
-        progress={scrollProgress}
         onNavigate={(id) => scrollTo(id)}
       />
 

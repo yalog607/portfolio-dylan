@@ -25,7 +25,7 @@ describe('ExperienceSection, DomainMarquee, and AI Architecture Diagrams', () =>
     expect(screen.getAllByText(/ITOJ ONLINE JUDGE/i).length).toBeGreaterThan(0);
   });
 
-  it('renders all three custom accessible SVG project architecture diagrams including the B1-B8 hallucination pipeline', () => {
+  it('renders all three interactive 3D project visual stages with accessible images and key telemetry', () => {
     render(
       <LanguageProvider>
         <HallucinationDiagram />
@@ -34,12 +34,15 @@ describe('ExperienceSection, DomainMarquee, and AI Architecture Diagrams', () =>
       </LanguageProvider>
     );
 
-    const diagrams = screen.getAllByRole('img');
-    expect(diagrams).toHaveLength(3);
-    expect(screen.getByText('B1')).toBeInTheDocument();
-    expect(screen.getByText('Claim Extraction')).toBeInTheDocument();
+    const visuals = screen.getAllByRole('img');
+    expect(visuals).toHaveLength(3);
+    expect(screen.getByText('STEPS 1–2')).toBeInTheDocument();
+    expect(screen.getByText(/Claim Extraction/i)).toBeInTheDocument();
     expect(screen.getByText('PhoBERT / XLM-R')).toBeInTheDocument();
-    expect(screen.getByText('B8 · FINAL')).toBeInTheDocument();
+    expect(screen.getByText('STEP 8')).toBeInTheDocument();
     expect(screen.getByText('ViHallu Verdict')).toBeInTheDocument();
+    expect(screen.queryByText(/B1|B8/)).not.toBeInTheDocument();
+    expect(screen.getByText('Planner Task DAG')).toBeInTheDocument();
+    expect(screen.getByText('Socratic Hints')).toBeInTheDocument();
   });
 });

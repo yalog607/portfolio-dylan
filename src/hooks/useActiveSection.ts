@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 export function useActiveSection(sectionIds: readonly string[]) {
   const [activeSection, setActiveSection] = useState<string>(sectionIds[0] ?? 'hero');
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     let rafId = 0;
@@ -11,7 +10,6 @@ export function useActiveSection(sectionIds: readonly string[]) {
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const nextProgress = Math.min(1, Math.max(0, scrollY / docHeight));
-      setScrollProgress(nextProgress);
 
       const triggerY = scrollY + window.innerHeight * 0.34;
       let current = sectionIds[0] ?? 'hero';
@@ -29,7 +27,7 @@ export function useActiveSection(sectionIds: readonly string[]) {
         current = sectionIds[sectionIds.length - 1];
       }
 
-      setActiveSection(current);
+      setActiveSection((prev) => (prev === current ? prev : current));
     };
 
     const onScroll = () => {
@@ -48,5 +46,5 @@ export function useActiveSection(sectionIds: readonly string[]) {
     };
   }, [sectionIds]);
 
-  return { activeSection, scrollProgress };
+  return { activeSection };
 }

@@ -1,10 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import type { SectionWaypoint } from '../../data/portfolio';
 
 interface SignalConduitProps {
   sections: SectionWaypoint[];
   activeSection: string;
-  progress: number;
+  progress?: number;
   onNavigate: (sectionId: string) => void;
 }
 
@@ -15,11 +16,48 @@ export function SignalConduit({
   onNavigate,
 }: SignalConduitProps) {
   const { t } = useLanguage();
-  const clamped = Math.min(1, Math.max(0, progress));
+  const lineRef = useRef<SVGLineElement | null>(null);
+  const beadRef = useRef<HTMLSpanElement | null>(null);
+
+  const clamped = Math.min(1, Math.max(0, progress ?? 0));
   const activeIdx = Math.max(
     0,
     sections.findIndex((s) => s.id === activeSection)
   );
+
+  // Update conduit stroke and bead directly on DOM during scroll (zero React re-renders)
+  useEffect(() => {
+    if (progress !== undefined) return;
+    let rafId = 0;
+
+    const syncProgress = () => {
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, scrollY / docHeight));
+
+      if (lineRef.current) {
+        lineRef.current.setAttribute('y2', String(Math.max(4, p * 1000)));
+      }
+      if (beadRef.current) {
+        beadRef.current.style.top = `${p * 100}%`;
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncProgress);
+    };
+
+    syncProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [progress]);
 
   return (
     <aside
@@ -44,6 +82,7 @@ export function SignalConduit({
             vectorEffect="non-scaling-stroke"
           />
           <line
+            ref={lineRef}
             x1="10"
             y1="0"
             x2="10"
@@ -56,9 +95,10 @@ export function SignalConduit({
 
         {/* Traveling Signal Bead */}
         <span
+          ref={beadRef}
           aria-hidden="true"
           style={{ top: `${clamped * 100}%` }}
-          className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-vermilion)] shadow-[0_0_0_4px_var(--accent-vermilion-soft)] transition-[top] duration-75"
+          className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-vermilion)] shadow-[0_0_0_4px_var(--accent-vermilion-soft)]"
         />
       </div>
 

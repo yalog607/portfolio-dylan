@@ -34,6 +34,12 @@ describe('PORTFOLIO_DATA bilingual integrity', () => {
     for (const { path, value } of leaves) {
       expect(value.en.trim().length, `${path}.en should not be empty`).toBeGreaterThan(0);
       expect(value.vi.trim().length, `${path}.vi should not be empty`).toBeGreaterThan(0);
+      expect(value.en, `${path}.en should not contain placeholder template text`).not.toMatch(
+        /template ready|editable dates|update url|portfolio\.ts/i
+      );
+      expect(value.vi, `${path}.vi should not contain placeholder template text`).not.toMatch(
+        /giới thiệu mẫu|có thể cập nhật thời gian|cập nhật link|portfolio\.ts/i
+      );
     }
   });
 

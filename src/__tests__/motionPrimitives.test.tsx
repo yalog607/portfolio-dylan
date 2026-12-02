@@ -2,21 +2,20 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LanguageProvider } from '../context/LanguageContext';
-import { AttentionFieldCanvas } from '../components/background/AttentionFieldCanvas';
+import { WaveFieldBackground } from '../components/background/WaveFieldBackground';
 import { SignalConduit } from '../components/motion/SignalConduit';
 import { MagneticButton } from '../components/motion/MagneticButton';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 describe('Motion primitives and living background', () => {
-  it('mounts AttentionFieldCanvas with aria-hidden and cleans up gracefully when 2D context is null', () => {
-    const getContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-    const { container, unmount } = render(<AttentionFieldCanvas />);
-    const canvas = container.querySelector('canvas');
+  it('mounts WaveFieldBackground with aria-hidden and GPU-composited SVG wave layers', () => {
+    const { container, unmount } = render(<WaveFieldBackground />);
+    const root = container.firstElementChild;
 
-    expect(canvas).not.toBeNull();
-    expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    expect(root).not.toBeNull();
+    expect(root).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelectorAll('svg')).toHaveLength(3);
     expect(() => unmount()).not.toThrow();
-    getContextSpy.mockRestore();
   });
 
   it('renders SignalConduit with all 6 waypoints and highlights active section', () => {

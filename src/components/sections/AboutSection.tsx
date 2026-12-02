@@ -105,7 +105,7 @@ export function AboutSection() {
           </div>
 
           {/* Right Scroll-Scrubbed Ink Bio */}
-          <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+          <div className="flex flex-col justify-center lg:col-span-7">
             <p
               data-ink-paragraph
               className="font-editorial text-2xl leading-[1.48] font-normal tracking-[-0.01em] text-[var(--ink-primary)] sm:text-[1.7rem] lg:text-[1.95rem]"
@@ -121,13 +121,6 @@ export function AboutSection() {
                 </span>
               ))}
             </p>
-
-            <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-muted)]/60 px-3 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-vermilion)]" />
-              <span className="font-tech text-[11px] text-[var(--ink-secondary)]">
-                {t(PORTFOLIO_DATA.about.bioNote)}
-              </span>
-            </div>
           </div>
         </div>
 

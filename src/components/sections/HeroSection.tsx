@@ -199,7 +199,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             {/* Right Architectural Blueprint Plate */}
             <div
               data-hero-stagger
-              className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 p-5 backdrop-blur-xs lg:col-span-5"
+              className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 p-5 lg:col-span-5"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
                 <span className="font-tech text-[10px] font-semibold tracking-[0.16em] text-[var(--accent-cobalt)] uppercase">

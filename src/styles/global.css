@@ -146,6 +146,42 @@
   animation: float-gentle 4.5s ease-in-out infinite;
 }
 
+/* Zero-JS GPU-composited flowing wave background layers */
+@keyframes wave-drift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave-drift-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wave-layer {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.wave-drift-left-slow {
+  animation: wave-drift-left 30s linear infinite;
+}
+
+.wave-drift-right-med {
+  animation: wave-drift-right 38s linear infinite;
+}
+
+.wave-drift-left-fast {
+  animation: wave-drift-left 22s linear infinite;
+}
+
 /* Lenis smooth scroll styles */
 html.lenis,
 html.lenis body {
@@ -163,7 +199,10 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse-dot,
   .animate-dash-flow,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .wave-drift-left-slow,
+  .wave-drift-right-med,
+  .wave-drift-left-fast {
     animation: none !important;
   }
 }

@@ -53,7 +53,7 @@ describe('Navbar, HeroSection, and AboutSection', () => {
     expect(screen.getByRole('button', { name: /Explore Selected Work/i })).toBeInTheDocument();
   });
 
-  it('renders AboutSection with word-level ink spans and 3 engineering pillars', () => {
+  it('renders AboutSection with word-level ink spans, 3 engineering pillars, and no template-hint badge', () => {
     const { container } = render(
       <LanguageProvider>
         <AboutSection />
@@ -63,5 +63,6 @@ describe('Navbar, HeroSection, and AboutSection', () => {
     const words = container.querySelectorAll('[data-ink-word]');
     expect(words.length).toBeGreaterThan(10);
     expect(container.querySelectorAll('[data-pillar-card]')).toHaveLength(3);
+    expect(screen.queryByText(/template ready|editable in one line|portfolio\.ts/i)).not.toBeInTheDocument();
   });
 });

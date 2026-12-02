@@ -90,7 +90,7 @@ export function ContactSection({ onScrollTop }: ContactSectionProps) {
     <footer
       id="contact"
       ref={sectionRef}
-      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/88 pt-24 pb-12 backdrop-blur-xs sm:pt-28 lg:pt-36 lg:pb-16"
+      className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/96 pt-24 pb-12 sm:pt-28 lg:pt-36 lg:pb-16"
     >
       <div className="editorial-shell">
         <div className="max-w-4xl">
