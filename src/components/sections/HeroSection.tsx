@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
@@ -9,6 +9,21 @@ import { MagneticButton } from '../motion/MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function formatHoChiMinhTime(date: Date): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(date);
+  } catch {
+    const utcMs = date.getTime() + date.getTimezoneOffset() * 60_000;
+    const hcmc = new Date(utcMs + 7 * 60 * 60_000);
+    return `${String(hcmc.getHours()).padStart(2, '0')}:${String(hcmc.getMinutes()).padStart(2, '0')}`;
+  }
+}
+
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
 }
@@ -17,6 +32,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [localTime, setLocalTime] = useState<string>(() => formatHoChiMinhTime(new Date()));
+
+  useEffect(() => {
+    const updateClock = () => setLocalTime(formatHoChiMinhTime(new Date()));
+    const intervalId = window.setInterval(updateClock, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -101,25 +123,25 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       className="relative z-10 flex min-h-[96vh] flex-col justify-between pt-24 pb-10 sm:pt-28 lg:min-h-screen lg:pt-32 lg:pb-14"
     >
       <div className="editorial-shell my-auto flex flex-col gap-8 lg:gap-10">
-        {/* Top Metadata Strip */}
+        {/* Editorial Masthead Bar — bare typography anchored to top hairline */}
         <div
           data-hero-badge
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4"
+          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-[var(--border-hairline)] pb-3.5"
         >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 shadow-2xs">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-[var(--accent-vermilion)]" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-vermilion)]" />
-            </span>
-            <span className="font-tech text-[11px] font-medium tracking-[0.08em] text-[var(--ink-primary)] uppercase">
-              {t(profile.availability)}
-            </span>
+          <div className="font-tech flex items-center gap-2.5 text-[11px] tracking-[0.16em] uppercase">
+            <span className="font-semibold text-[var(--ink-primary)]">FOLIO 2026</span>
+            <span aria-hidden="true" className="text-[var(--border-strong)]">/</span>
+            <span className="text-[var(--ink-muted)]">01 — 06</span>
           </div>
 
-          <div className="font-tech flex items-center gap-3 text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-            <span>01 / 06</span>
-            <span aria-hidden="true">·</span>
-            <span className="hidden sm:inline">{t(profile.location)}</span>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-tech text-[11px] tracking-[0.12em] text-[var(--ink-secondary)] uppercase tabular-nums">
+              {t(profile.location)} · {localTime} GMT+7
+            </span>
+            <span aria-hidden="true" className="hidden text-[var(--border-strong)] sm:inline">/</span>
+            <span className="font-editorial text-[15px] text-[var(--ink-secondary)] italic">
+              {t(profile.availability)}
+            </span>
           </div>
         </div>
 

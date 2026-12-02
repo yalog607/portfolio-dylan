@@ -179,12 +179,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
       vi: 'Nghiên cứu & Phát triển AI',
     },
     availability: {
-      en: 'Open to Fullstack & AI Engineering Roles',
-      vi: 'Sẵn sàng cho vị trí Fullstack & AI Engineer',
+      en: 'Available for roles',
+      vi: 'Sẵn sàng nhận vai trò mới',
     },
     location: {
-      en: 'Ho Chi Minh City, Vietnam · Open to Remote / Relocation',
-      vi: 'TP. Hồ Chí Minh, Việt Nam · Sẵn sàng làm việc linh hoạt',
+      en: 'HCMC, VN',
+      vi: 'TP.HCM, VN',
     },
     heroTagline: {
       en: 'Engineering resilient fullstack web systems and explainable AI — turning rigorous research into tactile, production-grade software.',

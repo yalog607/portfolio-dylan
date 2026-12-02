@@ -37,14 +37,19 @@ describe('Navbar, HeroSection, and AboutSection', () => {
     expect(onMenuOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it('renders HeroSection with Dylan Nguyen and primary CTA controls', () => {
-    render(
+  it('renders HeroSection with Dylan Nguyen, editorial masthead + local time (no pulsing pill), and primary CTA controls', () => {
+    const { container } = render(
       <LanguageProvider>
         <HeroSection onNavigate={vi.fn()} />
       </LanguageProvider>
     );
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Dylan Nguyen/i);
+    expect(screen.getByText(/FOLIO 2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/HCMC, VN/i)).toBeInTheDocument();
+    expect(screen.getByText(/GMT\+7/i)).toBeInTheDocument();
+    expect(screen.getByText(/Available for roles/i)).toBeInTheDocument();
+    expect(container.querySelector('.animate-pulse-dot')).toBeNull();
     expect(screen.getByRole('button', { name: /Explore Selected Work/i })).toBeInTheDocument();
   });
 
