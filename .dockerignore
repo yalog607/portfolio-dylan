@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.gitignore
+.superpowers
+docs
+*.md
+*.local
+.env
+.env.*
+.DS_Store
+Thumbs.db
+Dockerfile
+docker-compose.yml
+.dockerignore
+Caddyfile.example
