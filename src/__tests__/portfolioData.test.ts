@@ -59,6 +59,11 @@ describe('PORTFOLIO_DATA bilingual integrity', () => {
     expect(titlesVi.some((t) => t.includes('kiểm chứng mệnh đề đa mức độ'))).toBe(true);
     expect(titlesEn.some((t) => t.toLowerCase().includes('multi-agent'))).toBe(true);
     expect(titlesEn.some((t) => t.includes('ITOJ'))).toBe(true);
+
+    const hallucinationProject = PORTFOLIO_DATA.projects.find((p) => p.diagram === 'hallucination');
+    expect(hallucinationProject?.architecture.en).toContain('PhoBERT');
+    expect(hallucinationProject?.architecture.en).toContain('BM25');
+    expect(hallucinationProject?.architecture.en).toContain('ViHallu');
   });
 
   it('has 4 skill architecture columns and 6 section navigation waypoints', () => {

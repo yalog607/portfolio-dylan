@@ -1,8 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
+  ScrollTrigger.killAll();
   cleanup();
   window.localStorage.clear();
 });

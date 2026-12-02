@@ -83,7 +83,7 @@ export interface PortfolioData {
     scrollCue: LocalizedText;
     telemetryLabel: LocalizedText;
     telemetryDomains: LocalizedText;
-    // TODO: Update with Dylan's real email, CV PDF path, and social profile URLs
+    // TODO: Update with Dylan's real CV PDF path and social profile URLs
     email: string;
     resumeUrl: string;
     socials: {
@@ -210,11 +210,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
       en: 'Fullstack Web · LLM Reliability · Multi-Agent Systems',
       vi: 'Web Fullstack · Độ tin cậy LLM · Hệ thống Multi-Agent',
     },
-    // TODO: Replace with your real contact email, CV link, and social profiles
-    email: 'dylan.nguyen@example.com',
+    // TODO: Replace with your real CV link and social profiles
+    email: 'nguyenyalog@gmail.com',
     resumeUrl: '#contact',
     socials: {
-      github: 'https://github.com',
+      github: 'https://github.com/yalog607',
       linkedin: 'https://linkedin.com',
       scholar: 'https://scholar.google.com',
     },
@@ -393,41 +393,41 @@ export const PORTFOLIO_DATA: PortfolioData = {
         vi: 'Phát hiện và giải thích ảo giác trong câu trả lời của mô hình ngôn ngữ lớn tiếng Việt bằng kiểm chứng mệnh đề đa mức độ',
       },
       subtitle: {
-        en: 'Multi-level claim decomposition & evidence-grounded explainability for Vietnamese LLMs',
-        vi: 'Phân rã mệnh đề nguyên tử & kiểm chứng bằng chứng đa tầng cho LLM tiếng Việt',
+        en: '8-stage claim extraction, hybrid retrieval & 5-level ordinal verification for Vietnamese LLMs (B1–B8)',
+        vi: 'Quy trình 8 bước tách mệnh đề, truy xuất kết hợp & kiểm chứng thứ bậc 5 mức độ cho LLM tiếng Việt (B1–B8)',
       },
       summary: {
-        en: 'A research framework that detects and explains hallucinations in Vietnamese LLM outputs by breaking long responses into verifiable atomic claims, checking them across multiple granularity levels, and surfacing human-readable evidence rationales.',
-        vi: 'Nghiên cứu phát hiện và giải thích ảo giác trong câu trả lời LLM tiếng Việt bằng cách phân rã văn bản thành các mệnh đề độc lập, đối chiếu bằng chứng ở nhiều mức độ chi tiết và đưa ra lập luận giải thích minh bạch.',
+        en: 'An 8-stage explainable verification pipeline (B1–B8) that decomposes Vietnamese LLM outputs into atomic claims, retrieves top-k source evidence via BM25 + multilingual embeddings, classifies 5 ordinal support levels with a PhoBERT/XLM-R cross-encoder, localizes hallucinated spans, and maps final verdicts onto ViHallu intrinsic/extrinsic labels.',
+        vi: 'Hệ thống kiểm chứng giải thích 8 bước (B1–B8) tách câu trả lời LLM tiếng Việt thành mệnh đề nguyên tử, truy xuất bằng chứng bằng BM25 kết hợp embedding đa ngôn ngữ, phân loại 5 mức độ hỗ trợ có thứ bậc bằng cross-encoder PhoBERT/XLM-R, định vị đúng đoạn văn ảo giác và ánh xạ sang nhãn chuẩn ViHallu.',
       },
       problem: {
-        en: 'Large Language Models frequently produce plausible yet factually unsupported statements in Vietnamese. Coarse passage-level binary detectors fail to tell users which specific sentence or claim is fabricated and why.',
-        vi: 'Các mô hình ngôn ngữ lớn thường tạo ra câu trả lời tiếng Việt nghe rất trôi chảy nhưng sai lệch sự thật. Các bộ phát hiện nhị phân ở mức toàn đoạn văn không chỉ ra được chính xác mệnh đề nào bị ảo giác và lý do sai lệch.',
+        en: 'Large Language Models frequently produce plausible yet factually unsupported statements in Vietnamese. Coarse passage-level binary detectors fail to distinguish nuanced degrees of factual drift, localize which exact span is hallucinated, or explain intrinsic vs. extrinsic errors.',
+        vi: 'Các mô hình ngôn ngữ lớn thường tạo ra câu trả lời tiếng Việt nghe rất trôi chảy nhưng sai lệch sự thật. Bộ phát hiện nhị phân ở mức toàn đoạn văn không phân biệt được mức độ sai lệch tinh tế, không định vị được đoạn văn gây ảo giác và không giải thích rõ ảo giác nội tại hay ngoại lai.',
       },
       architecture: {
-        en: 'The pipeline decomposes generated Vietnamese answers into atomic claims, performs multi-level alignment against grounding context/evidence (token, span, and claim levels), classifies each claim (Supported / Contradicted / Unverifiable), and synthesizes structured explanations linked back to source evidence.',
-        vi: 'Hệ thống phân tách câu trả lời tiếng Việt thành các mệnh đề nguyên tử, thực hiện đối chiếu đa mức độ với ngữ cảnh/bằng chứng nguồn (mức từ, cụm nội dung và mệnh đề), phân loại trạng thái (Được hỗ trợ / Mâu thuẫn / Không thể kiểm chứng) và tổng hợp giải thích gắn trực tiếp với bằng chứng.',
+        en: 'B1 extracts atomic claims via few-shot 3–8B open-source LLMs (evaluated on 200 annotated answers); B2 retrieves top-k evidence combining BM25 and multilingual embeddings; B3 encodes (claim, evidence) pairs with a PhoBERT / XLM-R cross-encoder; B4 classifies 5 ordered support levels comparing cross-entropy vs. ordinal loss; B5 computes weighted severity s = Σ p(label) × w(label) (w ∈ {0, 0.25, 0.5, 0.75, 1}); B6 flags claims with s ≥ τ and maps them back to source spans; B7 aggregates answer-level scores (max, mean, weighted mean); B8 maps thresholds to ViHallu labels (Contradicted → Intrinsic, Unsupported → Extrinsic) with explanations.',
+        vi: 'B1 tách mệnh đề nguyên tử bằng LLM mã nguồn mở 3–8B (prompt có ví dụ, đánh giá trên 200 câu trả lời gán tay); B2 truy xuất top-k câu bằng chứng kết hợp BM25 và embedding đa ngôn ngữ; B3 biểu diễn cặp (mệnh đề, bằng chứng) bằng cross-encoder PhoBERT / XLM-R; B4 phân loại 5 mức hỗ trợ có thứ bậc (so sánh cross-entropy với ordinal loss); B5 tính điểm nghiêm trọng s = Σ p(nhãn) × w(nhãn) với w = 0; 0.25; 0.5; 0.75; 1; B6 định vị mệnh đề có s ≥ τ về đoạn văn tương ứng; B7 gộp điểm câu trả lời (max, mean, weighted mean); B8 đối chiếu ngưỡng và ánh xạ sang nhãn ViHallu (Contradicted → ảo giác nội tại, Unsupported → ảo giác ngoại lai) kèm giải thích.',
       },
       highlights: [
         {
-          en: 'Designed fine-grained multi-level claim verification tailored to Vietnamese linguistic nuance and factual grounding.',
-          vi: 'Thiết kế cơ chế kiểm chứng mệnh đề đa mức độ phù hợp đặc thù ngôn ngữ và ngữ nghĩa tiếng Việt.',
+          en: 'Combines hybrid BM25 + multilingual dense retrieval (B2) with a fine-tuned PhoBERT / XLM-R cross-encoder (B3) and 5-level ordinal loss (B4) capturing ordered factual support.',
+          vi: 'Kết hợp truy xuất lai BM25 + embedding đa ngôn ngữ (B2) với cross-encoder PhoBERT / XLM-R (B3) và hàm mất mát thứ bậc 5 mức độ (B4).',
         },
         {
-          en: 'Produces interpretable, span-level hallucination diagnostics rather than opaque black-box confidence scores.',
-          vi: 'Tạo ra kết quả chẩn đoán ảo giác kèm dẫn chứng cụ thể thay vì chỉ trả về điểm số hộp đen khó hiểu.',
+          en: 'Computes calibrated claim severity scores s = Σ p·w (B5) and maps claims exceeding validation threshold τ back to exact answer spans (B6) for interpretable diagnostics.',
+          vi: 'Tính điểm nghiêm trọng có trọng số s = Σ p·w (B5) và ánh xạ ngược các mệnh đề vượt ngưỡng τ về đúng đoạn văn trong câu trả lời (B6).',
         },
         {
-          en: 'Bridges NLP evaluation methodology with practical reliability guardrails for production Vietnamese LLM apps.',
-          vi: 'Kết nối phương pháp đánh giá NLP học thuật với lớp bảo vệ độ tin cậy ứng dụng trực tiếp vào sản phẩm LLM tiếng Việt.',
+          en: 'Benchmarks max, mean, and weighted-mean answer aggregation (B7) and aligns final decisions with ViHallu intrinsic/extrinsic taxonomy (B8).',
+          vi: 'So sánh 3 chiến lược gộp điểm câu trả lời (lớn nhất, trung bình, trung bình trọng số — B7) và ánh xạ kết luận sang hệ nhãn ViHallu nội tại / ngoại lai (B8).',
         },
       ],
       metrics: [
-        { label: { en: 'Granularity', vi: 'Mức độ kiểm chứng' }, value: 'Multi-level' },
-        { label: { en: 'Target Language', vi: 'Ngôn ngữ mục tiêu' }, value: 'Vietnamese' },
-        { label: { en: 'Output', vi: 'Đầu ra' }, value: 'Explainable' },
+        { label: { en: 'Pipeline', vi: 'Quy trình' }, value: 'B1 → B8' },
+        { label: { en: 'Verification', vi: 'Phân loại' }, value: '5 Ordinal' },
+        { label: { en: 'Benchmark', vi: 'Chuẩn đánh giá' }, value: 'ViHallu' },
       ],
-      stack: ['NLP / LLM', 'Claim Verification', 'Vietnamese Language', 'PyTorch', 'Transformers', 'Explainable AI'],
+      stack: ['PhoBERT / XLM-R', 'BM25 + Embeddings', '3–8B LLMs', 'Ordinal Loss', 'PyTorch', 'ViHallu'],
       links: [
         { label: { en: 'Paper / Preprint (Update URL)', vi: 'Bài báo / Preprint (Cập nhật link)' }, href: '#contact', kind: 'paper' },
       ],
