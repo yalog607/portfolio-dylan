@@ -7,6 +7,88 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function SkillGlyph({ categoryId }: { categoryId: string }) {
+  switch (categoryId) {
+    case 'frontend':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-cobalt)]/85 transition-transform duration-200 group-hover/skill:scale-110 group-hover/skill:text-[var(--accent-cobalt)]"
+        >
+          <path d="M5.25 4.75L2 8l3.25 3.25" />
+          <path d="M10.75 4.75L14 8l-3.25 3.25" />
+          <path d="M9.25 3.5L6.75 12.5" />
+        </svg>
+      );
+    case 'backend':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)]/85 transition-transform duration-200 group-hover/skill:translate-x-0.5 group-hover/skill:text-[var(--accent-emerald)]"
+        >
+          <path d="M3 4.75L6.75 8L3 11.25" />
+          <path d="M8.5 11.25H13" />
+        </svg>
+      );
+    case 'ai-research':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          fillOpacity="0.14"
+          stroke="currentColor"
+          strokeWidth="1.45"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-vermilion)]/90 transition-transform duration-300 ease-out group-hover/skill:rotate-90 group-hover/skill:text-[var(--accent-vermilion)]"
+        >
+          <path d="M8 1.75L9.7 6.3L14.25 8L9.7 9.7L8 14.25L6.3 9.7L1.75 8L6.3 6.3Z" />
+        </svg>
+      );
+    case 'leadership':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-[var(--ink-secondary)] transition-all duration-200 group-hover/skill:translate-x-0.5 group-hover/skill:-translate-y-0.5 group-hover/skill:text-[var(--accent-cobalt)]"
+        >
+          <path d="M4.25 11.75L11.75 4.25" />
+          <path d="M5.75 4.25H11.75V10.25" />
+        </svg>
+      );
+    default:
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-cobalt)]/85 transition-transform duration-200 group-hover/skill:rotate-45"
+        >
+          <rect x="4.5" y="4.5" width="7" height="7" transform="rotate(45 8 8)" />
+        </svg>
+      );
+  }
+}
+
 export function SkillsSection() {
   const { lang, t } = useLanguage();
   const reducedMotion = useReducedMotion();
@@ -127,9 +209,9 @@ export function SkillsSection() {
                   {category.items.map((skill) => (
                     <li
                       key={skill}
-                      className="flex items-center gap-2.5 rounded-lg border border-transparent bg-[var(--bg-paper)]/85 px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition-[transform,border-color,background-color] duration-200 hover:translate-x-1 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)]"
+                      className="group/skill flex items-center gap-2.5 rounded-lg border border-transparent bg-[var(--bg-paper)]/85 px-3 py-2 text-xs font-medium text-[var(--ink-primary)] transition-[transform,border-color,background-color,box-shadow] duration-200 hover:translate-x-1 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:shadow-[0_4px_14px_-10px_rgba(18,20,26,0.28)]"
                     >
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cobalt)]/75" />
+                      <SkillGlyph categoryId={category.id} />
                       <span>{skill}</span>
                     </li>
                   ))}

@@ -12,19 +12,80 @@ interface ProjectVisualStageProps {
   chips: StageChip[];
 }
 
-const ACCENT_DOT: Record<NonNullable<StageChip['accent']>, string> = {
-  cobalt: 'bg-[var(--accent-cobalt)]',
-  vermilion: 'bg-[var(--accent-vermilion)]',
-  emerald: 'bg-[var(--accent-emerald)]',
-  ink: 'bg-[var(--ink-primary)]',
-};
-
 const ACCENT_CODE: Record<NonNullable<StageChip['accent']>, string> = {
   cobalt: 'text-[var(--accent-cobalt)]',
   vermilion: 'text-[var(--accent-vermilion)]',
   emerald: 'text-[var(--accent-emerald)]',
   ink: 'text-[var(--ink-primary)]',
 };
+
+function ChipTelemetryGlyph({ accent }: { accent: NonNullable<StageChip['accent']> }) {
+  switch (accent) {
+    case 'cobalt':
+      return (
+        <svg
+          viewBox="0 0 12 12"
+          fill="currentColor"
+          fillOpacity="0.16"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-[11px] w-[11px] shrink-0 text-[var(--accent-cobalt)]"
+        >
+          <path d="M6 1.25L7.35 4.65L10.75 6L7.35 7.35L6 10.75L4.65 7.35L1.25 6L4.65 4.65Z" />
+        </svg>
+      );
+    case 'emerald':
+      return (
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-[11px] w-[11px] shrink-0 text-[var(--accent-emerald)]"
+        >
+          <path d="M2 3.5L5 6L2 8.5" />
+          <path d="M6.5 8.5H10" />
+        </svg>
+      );
+    case 'vermilion':
+      return (
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          aria-hidden="true"
+          className="h-[11px] w-[11px] shrink-0 text-[var(--accent-vermilion)]"
+        >
+          <circle cx="6" cy="6" r="2.75" />
+          <path d="M6 1.25V2.75M6 9.25V10.75M1.25 6H2.75M9.25 6H10.75" />
+        </svg>
+      );
+    case 'ink':
+      return (
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-[11px] w-[11px] shrink-0 text-[var(--ink-primary)]"
+        >
+          <path d="M4.25 2.5H2.5V9.5H4.25" />
+          <path d="M7.75 2.5H9.5V9.5H7.75" />
+          <path d="M5 6H7" />
+        </svg>
+      );
+  }
+}
 
 export function ProjectVisualStage({
   eyebrow,
@@ -73,15 +134,16 @@ export function ProjectVisualStage({
                   key={`${chip.code}-${chip.label}`}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)]/85 bg-[var(--bg-surface)]/95 px-2.5 py-1 shadow-[0_4px_12px_-6px_rgba(18,20,26,0.22)]"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${ACCENT_DOT[accent]}`}
-                  />
+                  <ChipTelemetryGlyph accent={accent} />
                   <span
                     className={`font-tech text-[9.5px] font-semibold tracking-[0.06em] ${ACCENT_CODE[accent]}`}
                   >
                     {chip.code}
                   </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-px shrink-0 bg-[var(--border-hairline)]"
+                  />
                   <span className="text-[10.5px] font-medium text-[var(--ink-primary)]">
                     {chip.label}
                   </span>
