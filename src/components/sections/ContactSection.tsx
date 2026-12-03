@@ -94,12 +94,9 @@ export function ContactSection({ onScrollTop }: ContactSectionProps) {
     >
       <div className="editorial-shell">
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-vermilion)] shadow-[0_0_0_5px_var(--accent-vermilion-soft)]" />
-            <span className="font-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--accent-cobalt)] uppercase">
-              {t(PORTFOLIO_DATA.contact.eyebrow)}
-            </span>
-          </div>
+          <span className="font-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--accent-cobalt)] uppercase">
+            {t(PORTFOLIO_DATA.contact.eyebrow)}
+          </span>
 
           <h2
             className="font-editorial mt-5 font-medium tracking-[-0.03em] text-[var(--ink-primary)]"

@@ -110,11 +110,10 @@ export function SkillsSection() {
               className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-cobalt)]/55"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
+                <div className="flex items-center border-b border-[var(--border-hairline)] pb-3">
                   <span className="font-tech text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cobalt)]">
                     {category.index}
                   </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)] transition-colors group-hover:bg-[var(--accent-cobalt)]" />
                 </div>
 
                 <h3 className="font-editorial mt-4 text-2xl font-medium text-[var(--ink-primary)]">

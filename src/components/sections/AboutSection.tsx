@@ -136,11 +136,10 @@ export function AboutSection() {
               className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent-cobalt)]/50 lg:p-7"
             >
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center">
                   <span className="font-tech text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-cobalt)]">
                     {pillar.code}
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-[var(--border-strong)] transition-colors group-hover:bg-[var(--accent-vermilion)]" />
                 </div>
                 <h3 className="font-editorial mt-5 text-2xl font-medium text-[var(--ink-primary)]">
                   {t(pillar.title)}
