@@ -8,7 +8,7 @@ import { MultiAgentDiagram } from '../components/diagrams/MultiAgentDiagram';
 import { ItojDiagram } from '../components/diagrams/ItojDiagram';
 
 describe('ExperienceSection, DomainMarquee, and AI Architecture Diagrams', () => {
-  it('renders ExperienceSection with Kmin Academy Tech Lead & Team Leader', () => {
+  it('renders ExperienceSection with Kmin Academy Software Engineer & Team Leader', () => {
     render(
       <LanguageProvider>
         <ExperienceSection />
@@ -16,7 +16,7 @@ describe('ExperienceSection, DomainMarquee, and AI Architecture Diagrams', () =>
     );
 
     expect(screen.getByText('Kmin Academy')).toBeInTheDocument();
-    expect(screen.getByText(/Tech Lead & Team Leader/i)).toBeInTheDocument();
+    expect(screen.getByText(/Software Engineer & Team Leader/i)).toBeInTheDocument();
   });
 
   it('renders DomainMarquee with key Fullstack and AI keywords', () => {

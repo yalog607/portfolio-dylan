@@ -43,14 +43,15 @@ describe('PORTFOLIO_DATA bilingual integrity', () => {
     }
   });
 
-  it('contains Dylan Nguyen personal anchor details and Kmin Academy leadership', () => {
+  it('contains Dylan Nguyen personal anchor details and Kmin Academy experience', () => {
     expect(PORTFOLIO_DATA.profile.name).toBe('Dylan Nguyen');
     expect(PORTFOLIO_DATA.experience.length).toBeGreaterThanOrEqual(1);
 
     const kmin = PORTFOLIO_DATA.experience.find((item) => item.organization.includes('Kmin'));
     expect(kmin).toBeDefined();
-    expect(kmin?.role.en).toContain('Tech Lead');
+    expect(kmin?.role.en).toContain('Software Engineer');
     expect(kmin?.role.en).toContain('Team Leader');
+    expect(kmin?.role.en).not.toMatch(/Tech Lead/i);
   });
 
   it('contains all three required featured projects & AI research', () => {

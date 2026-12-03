@@ -150,7 +150,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   sections: [
     { id: 'hero', index: '01', label: { en: 'Index', vi: 'Mở đầu' } },
     { id: 'about', index: '02', label: { en: 'Thesis', vi: 'Giới thiệu' } },
-    { id: 'experience', index: '03', label: { en: 'Leadership', vi: 'Kinh nghiệm' } },
+    { id: 'experience', index: '03', label: { en: 'Experience', vi: 'Kinh nghiệm' } },
     { id: 'projects', index: '04', label: { en: 'Selected Works', vi: 'Dự án & Nghiên cứu' } },
     { id: 'skills', index: '05', label: { en: 'Architecture', vi: 'Kỹ năng' } },
     { id: 'contact', index: '06', label: { en: 'Contact', vi: 'Liên hệ' } },
@@ -230,8 +230,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     // TODO: Replace with Dylan Nguyen's personal bio whenever ready
     bio: {
-      en: 'I am Dylan Nguyen, a Fullstack Software Engineer and AI researcher focused on building software that feels effortless on the surface and uncompromising underneath. From leading engineering teams at Kmin Academy to researching fine-grained Vietnamese LLM hallucination verification and orchestrating multi-agent web platforms, I bridge scientific rigor with expressive, production-ready web craftsmanship.',
-      vi: 'Tôi là Dylan Nguyen, Kỹ sư Phần mềm Fullstack đang nghiên cứu và phát triển các hệ thống AI ứng dụng. Từ vai trò Tech Lead và Team Leader tại Kmin Academy đến nghiên cứu phát hiện ảo giác LLM tiếng Việt và xây dựng các nền tảng web đa tác tử, tôi luôn kết nối tư duy khoa học chặt chẽ với trải nghiệm web mượt mà, chuẩn sản phẩm.',
+      en: 'I am Dylan Nguyen, a Fullstack Software Engineer and AI researcher focused on building software that feels effortless on the surface and uncompromising underneath. From working as a Software Engineer and Team Leader at Kmin Academy to researching fine-grained Vietnamese LLM hallucination verification and orchestrating multi-agent web platforms, I bridge scientific rigor with expressive, production-ready web craftsmanship.',
+      vi: 'Tôi là Dylan Nguyen, Kỹ sư Phần mềm Fullstack đang nghiên cứu và phát triển các hệ thống AI ứng dụng. Từ vai trò Software Engineer và Team Leader tại Kmin Academy đến nghiên cứu phát hiện ảo giác LLM tiếng Việt và xây dựng các nền tảng web đa tác tử, tôi luôn kết nối tư duy khoa học chặt chẽ với trải nghiệm web mượt mà, chuẩn sản phẩm.',
     },
     pillars: [
       {
@@ -267,16 +267,16 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         code: 'P—03',
         title: {
-          en: 'Technical Leadership',
-          vi: 'Dẫn dắt Kỹ thuật & Đội ngũ',
+          en: 'Team Leadership & Delivery',
+          vi: 'Dẫn dắt Đội ngũ & Triển khai',
         },
         description: {
-          en: 'Experienced as Tech Lead and Team Leader — setting architecture standards, mentoring engineers, and shipping high-impact products.',
-          vi: 'Kinh nghiệm ở vai trò Tech Lead và Team Leader — định chuẩn kiến trúc, kèm cặp thành viên và dẫn dắt sản phẩm về đích.',
+          en: 'Experienced as a Software Engineer and Team Leader — building production features, coordinating sprints, reviewing code, and supporting teammates.',
+          vi: 'Kinh nghiệm ở vai trò Software Engineer và Team Leader — phát triển tính năng sản phẩm, điều phối sprint, review mã nguồn và đồng hành cùng thành viên.',
         },
         metric: {
-          en: 'Kmin Academy · Tech & Team Lead',
-          vi: 'Kmin Academy · Tech & Team Lead',
+          en: 'Kmin Academy · SWE & Team Leader',
+          vi: 'Kmin Academy · SWE & Team Leader',
         },
       },
     ],
@@ -288,12 +288,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
       vi: '03 / KINH NGHIỆM & VAI TRÒ DẪN DẮT',
     },
     heading: {
-      en: 'Leading teams and shipping dependable engineering foundations.',
-      vi: 'Dẫn dắt đội ngũ và xây dựng nền tảng kỹ thuật vững chắc.',
+      en: 'Building dependable software while leading engineering teams.',
+      vi: 'Xây dựng phần mềm bền vững và dẫn dắt đội ngũ phát triển.',
     },
     intro: {
-      en: 'Hands-on ownership across architecture, code quality, and team velocity — translating product vision into maintainable software.',
-      vi: 'Trực tiếp định hướng kiến trúc, đảm bảo chất lượng mã nguồn và đồng hành cùng đội ngũ đưa ý tưởng sản phẩm vào vận hành thực tế.',
+      en: 'Hands-on software engineering paired with team leadership — maintaining code quality, unblocking teammates, and delivering reliable software.',
+      vi: 'Trực tiếp phát triển phần mềm song hành cùng vai trò dẫn dắt nhóm — đảm bảo chất lượng mã nguồn, tháo gỡ điểm nghẽn và đưa sản phẩm vào vận hành thực tế.',
     },
   },
 
@@ -303,36 +303,36 @@ export const PORTFOLIO_DATA: PortfolioData = {
       organization: 'Kmin Academy',
       // TODO: Update exact tenure dates in src/data/portfolio.ts
       period: {
-        en: 'Engineering Leadership',
-        vi: 'Vai trò Dẫn dắt Kỹ thuật',
+        en: 'Software Engineering & Team Leadership',
+        vi: 'Kỹ thuật Phần mềm & Dẫn dắt Nhóm',
       },
       location: {
         en: 'Ho Chi Minh City, Vietnam',
         vi: 'TP. Hồ Chí Minh, Việt Nam',
       },
       role: {
-        en: 'Tech Lead & Team Leader',
-        vi: 'Tech Lead & Team Leader',
+        en: 'Software Engineer & Team Leader',
+        vi: 'Software Engineer & Team Leader',
       },
       summary: {
-        en: 'Led fullstack engineering execution and cross-functional team coordination at Kmin Academy, unifying technical architecture decisions with hands-on mentorship and delivery accountability.',
-        vi: 'Dẫn dắt kỹ thuật fullstack và điều phối nhóm phát triển tại Kmin Academy, kết hợp giữa ra quyết định kiến trúc hệ thống, review mã nguồn và đào tạo nâng cao năng lực đội ngũ.',
+        en: 'Built fullstack web software and coordinated team execution as a Software Engineer and Team Leader at Kmin Academy, combining hands-on feature development with sprint planning, code reviews, and delivery accountability.',
+        vi: 'Trực tiếp phát triển phần mềm web fullstack và điều phối nhóm trong vai trò Software Engineer kiêm Team Leader tại Kmin Academy, kết hợp lập trình thực chiến cùng lập kế hoạch sprint, review mã nguồn và hỗ trợ đội ngũ.',
       },
       highlights: [
         {
-          en: 'Architected fullstack system foundations, API contracts, and modular front-end patterns to accelerate feature delivery while keeping codebases maintainable.',
-          vi: 'Thiết kế kiến trúc nền tảng fullstack, chuẩn hóa hợp đồng API và cấu trúc front-end theo module giúp tăng tốc phát triển mà vẫn dễ bảo trì.',
+          en: 'Developed and maintained fullstack web features, API integrations, and modular front-end components to ship reliable functionality while keeping codebases maintainable.',
+          vi: 'Trực tiếp phát triển và bảo trì các tính năng web fullstack, tích hợp API và xây dựng thành phần front-end theo module giúp sản phẩm ổn định và dễ bảo trì.',
         },
         {
-          en: 'Directed sprint planning, technical reviews, and task decomposition as Team Leader — unblocking teammates and aligning engineering milestones with organizational goals.',
-          vi: 'Điều phối kế hoạch sprint, đánh giá kỹ thuật và phân rã công việc ở vai trò Team Leader — tháo gỡ điểm nghẽn và bám sát mục tiêu sản phẩm.',
+          en: 'Directed sprint planning, task decomposition, and code reviews as Team Leader — unblocking teammates and aligning engineering milestones with team goals.',
+          vi: 'Điều phối kế hoạch sprint, phân rã công việc và review mã nguồn ở vai trò Team Leader — tháo gỡ điểm nghẽn và bám sát mục tiêu của nhóm.',
         },
         {
-          en: 'Mentored developers in clean software design, algorithmic problem solving, and modern web engineering practices.',
-          vi: 'Kèm cặp và hướng dẫn lập trình viên về tư duy thiết kế phần mềm sạch, giải quyết bài toán thuật toán và chuẩn mực làm web hiện đại.',
+          en: 'Supported and mentored teammates in clean coding practices, algorithmic problem solving, and collaborative web engineering workflows.',
+          vi: 'Đồng hành và hỗ trợ thành viên về thực hành viết mã sạch, giải quyết bài toán thuật toán và quy trình phát triển web theo nhóm.',
         },
       ],
-      tags: ['System Architecture', 'Team Leadership', 'Fullstack Engineering', 'Code Review', 'Mentorship'],
+      tags: ['Software Engineering', 'Team Leadership', 'Fullstack Development', 'Code Review', 'Sprint Delivery'],
     },
   ],
 
@@ -341,7 +341,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     'VIETNAMESE LLM HALLUCINATION DETECTION',
     'MULTI-AGENT WORKFLOWS',
     'ITOJ ONLINE JUDGE',
-    'TECHNICAL LEADERSHIP',
+    'TEAM LEADERSHIP',
     'EXPLAINABLE AI',
     'INTERACTIVE WEB CRAFT',
   ],
@@ -576,9 +576,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         id: 'leadership',
         index: 'A4',
-        title: { en: 'Leadership & Delivery', vi: 'Dẫn dắt & Triển khai' },
-        subtitle: { en: 'Architecture ownership & team execution', vi: 'Làm chủ kiến trúc & điều phối nhóm' },
-        items: ['Tech Lead / Team Lead', 'System Design', 'Code Review & Mentoring', 'Git & CI/CD Workflows', 'Agile Sprint Delivery', 'Technical Documentation'],
+        title: { en: 'Team Leadership & Delivery', vi: 'Dẫn dắt Nhóm & Triển khai' },
+        subtitle: { en: 'Hands-on engineering & team coordination', vi: 'Phát triển phần mềm & điều phối nhóm' },
+        items: ['Team Leadership', 'System Design', 'Code Review & Mentoring', 'Git & CI/CD Workflows', 'Agile Sprint Delivery', 'Technical Documentation'],
       },
     ],
   },
