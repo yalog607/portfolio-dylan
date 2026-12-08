@@ -1,13 +1,41 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import liveTokensCss from '../styles/tokens.css?raw';
 
-const ROOT_DIR = path.resolve(__dirname, '../..');
-const DESIGN_SYSTEM_DIR = path.join(ROOT_DIR, 'design-system');
-const TOKENS_DIR = path.join(DESIGN_SYSTEM_DIR, 'tokens');
-const LIVE_TOKENS_CSS = path.join(ROOT_DIR, 'src/styles/tokens.css');
+const RAW_DESIGN_SYSTEM_FILES = import.meta.glob<string>(
+  '../../design-system/**/*',
+  { query: '?raw', import: 'default', eager: true }
+);
+
+const DESIGN_SYSTEM_FILES: Record<string, string> = Object.fromEntries(
+  Object.entries(RAW_DESIGN_SYSTEM_FILES).map(([globKey, content]) => [
+    globKey.replace(/^\.\.\/\.\.\/design-system\//, ''),
+    content,
+  ])
+);
 
 const FORBIDDEN_PERSONAL_PATTERN = /\b(dylan|kmin|itoj|vihallu|phobert|nguyen)\b/i;
+
+function readDsFile(relPath: string): string {
+  const content = DESIGN_SYSTEM_FILES[relPath];
+  if (content === undefined) {
+    throw new Error(`Missing design-system/${relPath}`);
+  }
+  return content;
+}
+
+function resolvePosixPath(baseDir: string, relativeTarget: string): string {
+  const parts = [...(baseDir ? baseDir.split('/') : []), ...relativeTarget.split('/')];
+  const resolved: string[] = [];
+  for (const part of parts) {
+    if (!part || part === '.') continue;
+    if (part === '..') {
+      resolved.pop();
+    } else {
+      resolved.push(part);
+    }
+  }
+  return resolved.join('/');
+}
 
 function parseCssCustomProperties(css: string): Record<string, string> {
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -39,40 +67,23 @@ function collectLeafTokens(
   return results;
 }
 
-function listFilesRecursive(dir: string): string[] {
-  if (!fs.existsSync(dir)) return [];
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  const files: string[] = [];
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...listFilesRecursive(full));
-    } else {
-      files.push(full);
-    }
-  }
-  return files;
-}
-
 describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Base CSS', () => {
   const tokenFiles = [
-    'tokens.json',
-    'tokens.css',
-    'tailwind-theme.css',
-    'base.css',
+    'tokens/tokens.json',
+    'tokens/tokens.css',
+    'tokens/tailwind-theme.css',
+    'tokens/base.css',
   ];
 
   it('creates all 4 token files under design-system/tokens/', () => {
     for (const file of tokenFiles) {
-      const fullPath = path.join(TOKENS_DIR, file);
-      expect(fs.existsSync(fullPath), `Missing ${file}`).toBe(true);
-      expect(fs.readFileSync(fullPath, 'utf8').trim().length).toBeGreaterThan(0);
+      expect(DESIGN_SYSTEM_FILES[file], `Missing ${file}`).toBeDefined();
+      expect(readDsFile(file).trim().length).toBeGreaterThan(0);
     }
   });
 
   it('defines a valid W3C DTCG tokens.json with all 6 top-level groups and typed leaves', () => {
-    const raw = fs.readFileSync(path.join(TOKENS_DIR, 'tokens.json'), 'utf8');
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const parsed = JSON.parse(readDsFile('tokens/tokens.json')) as Record<string, unknown>;
 
     for (const group of ['color', 'typography', 'layout', 'radius', 'shadow', 'motion']) {
       expect(parsed, `Missing group ${group}`).toHaveProperty(group);
@@ -89,8 +100,8 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
   });
 
   it('keeps 100% parity between live src/styles/tokens.css and design-system/tokens/tokens.css plus extended tokens', () => {
-    const liveVars = parseCssCustomProperties(fs.readFileSync(LIVE_TOKENS_CSS, 'utf8'));
-    const dsCss = fs.readFileSync(path.join(TOKENS_DIR, 'tokens.css'), 'utf8');
+    const liveVars = parseCssCustomProperties(liveTokensCss);
+    const dsCss = readDsFile('tokens/tokens.css');
     const dsVars = parseCssCustomProperties(dsCss);
 
     for (const [key, value] of Object.entries(liveVars)) {
@@ -136,10 +147,8 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
   });
 
   it('keeps tokens.json core values synchronized with tokens.css', () => {
-    const parsed = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'tokens.json'), 'utf8'));
-    const dsVars = parseCssCustomProperties(
-      fs.readFileSync(path.join(TOKENS_DIR, 'tokens.css'), 'utf8')
-    );
+    const parsed = JSON.parse(readDsFile('tokens/tokens.json'));
+    const dsVars = parseCssCustomProperties(readDsFile('tokens/tokens.css'));
 
     const pairs: Array<[unknown, string]> = [
       [parsed.color.surface.paper.$value, dsVars['--bg-paper']],
@@ -175,7 +184,7 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
   });
 
   it('maps Tailwind v4 @theme tokens accurately in tailwind-theme.css', () => {
-    const twCss = fs.readFileSync(path.join(TOKENS_DIR, 'tailwind-theme.css'), 'utf8');
+    const twCss = readDsFile('tokens/tailwind-theme.css');
     expect(twCss).toContain('@theme {');
 
     const twVars = parseCssCustomProperties(twCss);
@@ -212,10 +221,8 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
   });
 
   it('provides editorial utilities, reduced-motion guards, and valid token references in base.css', () => {
-    const baseCss = fs.readFileSync(path.join(TOKENS_DIR, 'base.css'), 'utf8');
-    const dsVars = parseCssCustomProperties(
-      fs.readFileSync(path.join(TOKENS_DIR, 'tokens.css'), 'utf8')
-    );
+    const baseCss = readDsFile('tokens/base.css');
+    const dsVars = parseCssCustomProperties(readDsFile('tokens/tokens.css'));
 
     const requiredSnippets = [
       '@import "./tokens.css";',
@@ -250,10 +257,9 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
   });
 
   it('contains zero personal or portfolio-specific identifiers in design-system/tokens/', () => {
-    const files = listFilesRecursive(TOKENS_DIR);
+    const files = Object.entries(DESIGN_SYSTEM_FILES).filter(([rel]) => rel.startsWith('tokens/'));
     expect(files.length).toBe(4);
-    for (const file of files) {
-      const content = fs.readFileSync(file, 'utf8');
+    for (const [file, content] of files) {
       expect(content, `Personal identifier leaked in ${file}`).not.toMatch(
         FORBIDDEN_PERSONAL_PATTERN
       );
@@ -262,11 +268,8 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
 });
 
 describe('Architectural Ivory Design System — Task 2: Brand Guidelines Manual', () => {
-  const brandGuidelinesPath = path.join(DESIGN_SYSTEM_DIR, 'BRAND_GUIDELINES.md');
-
   it('creates design-system/BRAND_GUIDELINES.md with all 9 required spec sections', () => {
-    expect(fs.existsSync(brandGuidelinesPath)).toBe(true);
-    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+    const md = readDsFile('BRAND_GUIDELINES.md');
 
     const requiredSectionPatterns = [
       /^##\s+1\.\s+Brand Essence/m,
@@ -286,7 +289,7 @@ describe('Architectural Ivory Design System — Task 2: Brand Guidelines Manual'
   });
 
   it('documents exact neutral monogram geometry, 80/15/5 color proportions, WCAG table, and Vietnamese typography', () => {
-    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+    const md = readDsFile('BRAND_GUIDELINES.md');
 
     const requiredDetails = [
       '64×64',
@@ -334,7 +337,122 @@ describe('Architectural Ivory Design System — Task 2: Brand Guidelines Manual'
   });
 
   it('keeps BRAND_GUIDELINES.md completely brand-neutral', () => {
-    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+    const md = readDsFile('BRAND_GUIDELINES.md');
     expect(md).not.toMatch(FORBIDDEN_PERSONAL_PATTERN);
+  });
+});
+
+describe('Architectural Ivory Design System — Task 3: DESIGN.md, README.md & Cross-File Integrity', () => {
+  it('contains all 7 specified files in design-system/ and none are empty', () => {
+    const expectedFiles = [
+      'README.md',
+      'BRAND_GUIDELINES.md',
+      'DESIGN.md',
+      'tokens/tokens.json',
+      'tokens/tokens.css',
+      'tokens/tailwind-theme.css',
+      'tokens/base.css',
+    ];
+
+    for (const relPath of expectedFiles) {
+      expect(DESIGN_SYSTEM_FILES[relPath], `Missing ${relPath}`).toBeDefined();
+      expect(readDsFile(relPath).trim().length).toBeGreaterThan(0);
+    }
+
+    expect(Object.keys(DESIGN_SYSTEM_FILES).length).toBe(7);
+  });
+
+  it('defines DESIGN.md with all 6 required sections, all 9 component recipes, and a 10-point checklist', () => {
+    const md = readDsFile('DESIGN.md');
+
+    const requiredSections = [
+      /^##\s+1\.\s+System Identity/m,
+      /^##\s+2\.\s+Quick Token Reference/m,
+      /^##\s+3\.\s+Hard Visual Rules/m,
+      /^##\s+4\.\s+Layout & Page Skeletons/m,
+      /^##\s+5\.\s+Copy-Paste Component Recipes/m,
+      /^##\s+6\.\s+Pre-Ship Verification Checklist/m,
+    ];
+
+    for (const pattern of requiredSections) {
+      expect(md, `DESIGN.md missing section matching ${pattern}`).toMatch(pattern);
+    }
+
+    const requiredRecipes = [
+      'Primary Pill Button',
+      'Secondary Pill Button',
+      'Segmented Pill Toggle',
+      'Section Eyebrow + Display Heading',
+      'Editorial Pillar Card',
+      'Stacking Feature Plate',
+      'Recessed Media Stage with Telemetry Chips',
+      'Slide-Over Drawer',
+      'Blueprint Skill Row',
+    ];
+
+    for (const recipe of requiredRecipes) {
+      expect(md, `DESIGN.md missing component recipe: ${recipe}`).toContain(recipe);
+    }
+
+    const checklistSection = md.split(/^##\s+6\.\s+Pre-Ship Verification Checklist/m)[1] ?? '';
+    const checkboxes = checklistSection.match(/^- \[ \]/gm) ?? [];
+    expect(checkboxes.length).toBe(10);
+  });
+
+  it('defines README.md with all 5 integration guides and brand customization guidance', () => {
+    const md = readDsFile('README.md');
+
+    const requiredTopics = [
+      'Plain HTML',
+      'Tailwind CSS v4',
+      'React',
+      'Figma',
+      'AI Coding Agents',
+      'DESIGN.md',
+      'BRAND_GUIDELINES.md',
+      'Customizing',
+    ];
+
+    for (const topic of requiredTopics) {
+      expect(md, `README.md missing integration/customization topic: ${topic}`).toContain(topic);
+    }
+  });
+
+  it('resolves every relative markdown link across design-system docs to an existing file', () => {
+    const docFiles = ['README.md', 'DESIGN.md', 'BRAND_GUIDELINES.md'];
+    const linkRegex = /\[[^\]]+\]\(([^)]+)\)/g;
+
+    for (const docFile of docFiles) {
+      const content = readDsFile(docFile);
+      const baseDir = docFile.includes('/') ? docFile.slice(0, docFile.lastIndexOf('/')) : '';
+      for (const match of content.matchAll(linkRegex)) {
+        const rawTarget = match[1].trim();
+        if (
+          rawTarget.startsWith('http://') ||
+          rawTarget.startsWith('https://') ||
+          rawTarget.startsWith('#') ||
+          rawTarget.startsWith('mailto:')
+        ) {
+          continue;
+        }
+        const targetPath = rawTarget.split('#')[0];
+        if (!targetPath) continue;
+        const resolved = resolvePosixPath(baseDir, targetPath);
+        expect(
+          DESIGN_SYSTEM_FILES[resolved],
+          `Broken link "${rawTarget}" in ${docFile}`
+        ).toBeDefined();
+      }
+    }
+  });
+
+  it('passes full-directory brand-neutrality scan across all files in design-system/', () => {
+    const allFiles = Object.entries(DESIGN_SYSTEM_FILES);
+    expect(allFiles.length).toBe(7);
+    for (const [file, content] of allFiles) {
+      expect(content, `Personal identifier leaked in ${file}`).not.toMatch(
+        FORBIDDEN_PERSONAL_PATTERN
+      );
+    }
   });
 });
