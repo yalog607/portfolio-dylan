@@ -4,8 +4,8 @@
  * Usage in your main CSS entry point:
  *   @import "tailwindcss";
  *   @import "./design-system/tokens/tokens.css";
- *   @import "./design-system/tokens/tailwind-theme.css";
  *   @import "./design-system/tokens/base.css";
+ *   @import "./design-system/tokens/tailwind-theme.css";
  */
 
 @theme {
@@ -14,6 +14,7 @@
   --color-surface: #FDFBF7;
   --color-muted: #EDE8DE;
   --color-inset: #F3EFE6;
+  --color-glass: rgba(246, 243, 236, 0.86);
 
   /* Borders & Hairlines */
   --color-hairline: #D8D1C4;
@@ -28,8 +29,11 @@
   /* Signal Accents */
   --color-accent-cobalt: #2554FF;
   --color-accent-cobalt-deep: #1A3FD1;
+  --color-accent-cobalt-soft: rgba(37, 84, 255, 0.10);
   --color-accent-vermilion: #D94E28;
+  --color-accent-vermilion-soft: rgba(217, 78, 40, 0.11);
   --color-accent-emerald: #137A55;
+  --color-accent-emerald-soft: rgba(19, 122, 85, 0.11);
 
   /* Typography Families */
   --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;

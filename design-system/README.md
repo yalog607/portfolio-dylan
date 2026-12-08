@@ -60,16 +60,16 @@ Load the typography triad in `<head>` and link `base.css` (which imports `tokens
 
 ### 2. Tailwind CSS v4
 
-Import `tokens.css`, `tailwind-theme.css`, and `base.css` directly in your primary stylesheet:
+Import `tokens.css`, `base.css`, and `tailwind-theme.css` directly in your primary stylesheet:
 
 ```css
 @import "tailwindcss";
 @import "./design-system/tokens/tokens.css";
-@import "./design-system/tokens/tailwind-theme.css";
 @import "./design-system/tokens/base.css";
+@import "./design-system/tokens/tailwind-theme.css";
 ```
 
-You immediately gain semantic utilities such as `bg-paper`, `bg-surface`, `bg-muted`, `bg-inset`, `border-hairline`, `border-border-strong`, `text-ink-primary`, `text-ink-secondary`, `text-accent-cobalt`, `font-editorial`, `font-ui`, `font-tech`, `rounded-card`, `rounded-plate`, and `shadow-card`.
+You immediately gain semantic utilities such as `bg-paper`, `bg-surface`, `bg-muted`, `bg-inset`, `bg-glass`, `border-hairline`, `border-border-strong`, `text-ink-primary`, `text-ink-secondary`, `text-accent-cobalt`, `bg-accent-cobalt-soft`, `font-editorial`, `font-ui`, `font-tech`, `rounded-card`, `rounded-plate`, and `shadow-card`.
 
 ### 3. React, Next.js, Vue, Svelte & Astro
 
@@ -100,5 +100,5 @@ To keep AI-generated interfaces visually consistent across new projects:
 Architectural Ivory is intentionally neutral so multiple products or personal brands can share one unmistakable design language:
 
 1. **Swap the Monogram (`XX`) & Descriptor (`BRAND NAME`):** Follow Section 2 of [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) — replace `XX` inside the `#12141A` `64×64` (`rx="14"`) squircle while keeping `#F6F3EC` `Newsreader` Semibold typography and the `#2554FF` Cobalt beacon dot intact.
-2. **Optional Single-Brand Accent Shift:** If a sub-brand requires a different primary accent, replace only `--accent-cobalt`, `--accent-cobalt-deep`, and `--accent-cobalt-soft` across `tokens.json`, `tokens.css`, and `tailwind-theme.css` — keep all warm ivory surfaces, carbon inks, 1px hairlines, and the three-font triad unchanged so visual equity stays coherent.
+2. **Optional Single-Brand Accent Shift:** If a sub-brand requires a different primary accent, replace only the cobalt accent triad across all three token files (`--accent-cobalt`, `--accent-cobalt-deep`, `--accent-cobalt-soft` in `tokens/tokens.css`; `--color-accent-cobalt`, `--color-accent-cobalt-deep`, `--color-accent-cobalt-soft` in `tokens/tailwind-theme.css`; and `color.accent.cobalt`, `color.accent.cobaltDeep`, `color.accent.cobaltSoft` in `tokens/tokens.json`) — keep all warm ivory surfaces, carbon inks, 1px hairlines, and the three-font triad unchanged so visual equity stays coherent.
 3. **Standalone vs. Rail Layout:** Keep `.editorial-shell` as-is when pairing pages with a fixed left `SignalConduit` navigation spine; for dashboards or dense tools without a left rail, switch `.editorial-shell` left padding to match its right gutter (`1.25rem` / `2.5rem` / `3.5rem`).
