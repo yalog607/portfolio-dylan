@@ -260,3 +260,81 @@ describe('Architectural Ivory Design System — Task 1: Multi-Format Tokens & Ba
     }
   });
 });
+
+describe('Architectural Ivory Design System — Task 2: Brand Guidelines Manual', () => {
+  const brandGuidelinesPath = path.join(DESIGN_SYSTEM_DIR, 'BRAND_GUIDELINES.md');
+
+  it('creates design-system/BRAND_GUIDELINES.md with all 9 required spec sections', () => {
+    expect(fs.existsSync(brandGuidelinesPath)).toBe(true);
+    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+
+    const requiredSectionPatterns = [
+      /^##\s+1\.\s+Brand Essence/m,
+      /^##\s+2\.\s+Neutral Identity & Mark Anatomy/m,
+      /^##\s+3\.\s+Color System/m,
+      /^##\s+4\.\s+Typography/m,
+      /^##\s+5\.\s+Layout, Grid & Architectural Framing/m,
+      /^##\s+6\.\s+Surface Craft & Atmosphere/m,
+      /^##\s+7\.\s+Core UI Patterns/m,
+      /^##\s+8\.\s+Motion & Accessibility/m,
+      /^##\s+9\.\s+Voice, Tone & Editorial Copywriting/m,
+    ];
+
+    for (const pattern of requiredSectionPatterns) {
+      expect(md, `BRAND_GUIDELINES.md missing section matching ${pattern}`).toMatch(pattern);
+    }
+  });
+
+  it('documents exact neutral monogram geometry, 80/15/5 color proportions, WCAG table, and Vietnamese typography', () => {
+    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+
+    const requiredDetails = [
+      '64×64',
+      'rx="14"',
+      'XX.',
+      '80%',
+      '15%',
+      '5%',
+      'WCAG',
+      'Newsreader',
+      'Plus Jakarta Sans',
+      'JetBrains Mono',
+      'tabular-nums',
+      'Vietnamese',
+      'paper-grain',
+      '1.5px',
+      'prefers-reduced-motion',
+      ':focus-visible',
+    ];
+
+    for (const detail of requiredDetails) {
+      expect(md, `BRAND_GUIDELINES.md missing required detail: ${detail}`).toContain(detail);
+    }
+
+    const canonicalHexes = [
+      '#F6F3EC',
+      '#FDFBF7',
+      '#EDE8DE',
+      '#F3EFE6',
+      '#D8D1C4',
+      '#BFB6A6',
+      '#12141A',
+      '#4A4E59',
+      '#7A7E8A',
+      '#C4BDB0',
+      '#2554FF',
+      '#1A3FD1',
+      '#D94E28',
+      '#137A55',
+    ];
+
+    for (const hex of canonicalHexes) {
+      expect(md, `BRAND_GUIDELINES.md missing canonical color ${hex}`).toContain(hex);
+    }
+  });
+
+  it('keeps BRAND_GUIDELINES.md completely brand-neutral', () => {
+    const md = fs.readFileSync(brandGuidelinesPath, 'utf8');
+    expect(md).not.toMatch(FORBIDDEN_PERSONAL_PATTERN);
+  });
+});
